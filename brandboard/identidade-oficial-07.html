@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Proposta 07 da S/N (Sem Número): paleta, tipografia, sistema editorial e vitrine da ED. 01." />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="S/N (Sem Número) — Proposta 07: Editorial Experimental / Cult Contemporâneo" />
+  <meta property="og:description" content="Proposta 07 da S/N (Sem Número): paleta, tipografia, sistema editorial e vitrine da ED. 01." />
+  <meta property="og:url" content="https://dedss22.github.io/sn-sem-numero/brandboard/identidade-oficial-07.html" />
+  <meta property="og:image" content="https://dedss22.github.io/sn-sem-numero/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#141312" />
   <title>S/N (Sem Número) — Proposta 07: Editorial Experimental / Cult Contemporâneo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1225,6 +1236,23 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* --- Ajustes mobile e acessibilidade (compartilhado) --- */
+    .topbar-inner { height: auto; min-height: 64px; padding-top: 8px; padding-bottom: 8px; }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; gap: 6px 16px; }
+      .topbar .nav, .topbar .nav-links {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .topbar .nav::-webkit-scrollbar, .topbar .nav-links::-webkit-scrollbar { display: none; }
+      .topbar .nav a, .topbar .nav-links a { white-space: nowrap; flex: 0 0 auto; }
+      .topbar .palette-badge { display: none; }
+    }
+    :focus-visible { outline: 2px solid #C84B28; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -1248,6 +1276,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegação da proposta">
+        <a href="../index.html">← Central</a>
         <a href="#identidade">01. Identidade</a>
         <a href="#sistema">02. Sistema</a>
         <a href="#instagram">03. @semnumero.ed</a>

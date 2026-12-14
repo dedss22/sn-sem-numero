@@ -18,7 +18,7 @@ Antes de escrever prompts:
 - Quebre em **4 cenas de 4 a 6 segundos** (`Gancho 0-4s` → `Detalhe tátil` → `Consequência absurda` → `Respiro final`).
 - Escreva os 4 prompts **em inglês**, seguindo a fórmula:
   `[Camera movement] + [Subject & action] + [Environment & practical lighting] + [Terracotta physical detail] + [Style Lock de GOOGLE_FLOW_STYLE_LOCK.md] + [Ambient SFX]`
-- Defina o texto do **Micro-Carimbo de Abertura (`0.9s`)** e o texto de fechamento da **Vinheta "Carimbo Postal S/N" (`2.2s`)**.
+- Defina o texto do **Micro-Carimbo de Abertura (`1.4s`)** e o texto de fechamento da **Vinheta "Carimbo Postal S/N" (`2.4s`)**.
 
 ## Passo 4 — Roteirizar o Carrossel Ilustrativo (`02-carrossel-ilustrativo.md`)
 - Estruture **6 slides (`4:5`)**:

@@ -72,8 +72,8 @@
       "durationTargetSec": "15-25",
       "safeZone": { "top": 220, "bottom": 340, "sides": 72 },
       "motion": {
-        "introMicroStampSec": 0.9,
-        "outroPostalBumperSec": 2.2
+        "introMicroStampSec": 1.4,
+        "outroPostalBumperSec": 2.4
       }
     },
     "illustrativeCarousel": {

@@ -13,6 +13,6 @@ Regras obrigatórias:
 1. Tom criativo-inteligente (ironia leve + reflexão real, sem clichê de IA).
 2. Respeitar estritamente a paleta 60-30-10 (#F2EDE4, #141312, #2A2826, #A89F91, #C84B28) incluindo 1 elemento físico terracota dentro das cenas do Google Flow e das imagens.
 3. Colar o bloco oficial de trava estética ao final de cada prompt de vídeo (Flow) e imagem.
-4. No Reel: começo imediato na Cena 1 com micro-carimbo (0.9s) e vinheta "Carimbo Postal S/N" (2.2s) apenas no final.
+4. No Reel: começo imediato na Cena 1 com micro-carimbo (1.4s) e vinheta "Carimbo Postal S/N" (2.4s) apenas no final.
 5. No Carrossel Artigo: máx. 55 palavras por slide e Slide 04 em quebra dark (#141312).
 ```

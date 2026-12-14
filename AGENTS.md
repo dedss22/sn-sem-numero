@@ -35,7 +35,7 @@
 3. **Respeito à Paleta nos Vídeos e Imagens de IA:**
    - Todo prompt de vídeo (Google Flow) ou imagem (Whisk/Imagen) DEVE incluir o sufixo padrão de [`prompts/GOOGLE_FLOW_STYLE_LOCK.md`](prompts/GOOGLE_FLOW_STYLE_LOCK.md).
 4. **Retenção em Vídeo (`docs/MOTION_BUMPER.md`):**
-   - **NUNCA** coloque vinheta ou logo fechada no segundo `0.0` do Reel. A abertura usa apenas um **Micro-Carimbo Transparente (0.9s)** sobre a Cena 1 já rodando; a **Vinheta Completa "Carimbo Postal S/N" (2.2s)** entra apenas no **final** (Outro).
+   - **NUNCA** coloque vinheta ou logo fechada no segundo `0.0` do Reel. A abertura usa apenas um **Micro-Carimbo Transparente (1.4s)** sobre a Cena 1 já rodando; a **Vinheta Completa "Carimbo Postal S/N" (2.4s)** entra apenas no **final** (Outro).
 
 ---
 
@@ -45,7 +45,7 @@
 | :--- | :--- |
 | [`tokens/brand-tokens.json`](tokens/brand-tokens.json) / [`.css`](tokens/brand-tokens.css) | Fonte da verdade de cores, fontes, proporções e safe zones |
 | [`docs/BRAND_SYSTEM.md`](docs/BRAND_SYSTEM.md) | Manual completo da Direção 07 (manifesto, monograma, tom, grid) |
-| [`docs/MOTION_BUMPER.md`](docs/MOTION_BUMPER.md) | Estudo de animação Intro (0.9s) + Outro "Carimbo Postal S/N" (2.2s) |
+| [`docs/MOTION_BUMPER.md`](docs/MOTION_BUMPER.md) | Estudo de animação Intro (1.4s) + Outro "Carimbo Postal S/N" (2.4s) |
 | [`docs/IMAGE_APPLICATION.md`](docs/IMAGE_APPLICATION.md) | Como aplicar carimbos, selos e tipografia sobre fotos e slides |
 | [`docs/WORKFLOW_EDICAO.md`](docs/WORKFLOW_EDICAO.md) | Passo a passo determinístico para criar uma nova edição (`ED. XX`) |
 | [`prompts/GOOGLE_FLOW_STYLE_LOCK.md`](prompts/GOOGLE_FLOW_STYLE_LOCK.md) | Blocos prontos em inglês para travar cor e estética no Flow/Imagen |
@@ -93,5 +93,5 @@
 - [ ] Zero ocorrência de `#FFFFFF`, `#000000` ou tons neon?
 - [ ] As fontes são `Bricolage Grotesque` + `Instrument Serif` (itálico no destaque) + `Space Mono`?
 - [ ] Todos os prompts do Flow/Imagem terminam com o bloco de trava cromática (`35mm Kodak Portra 400`, `warm off-white`, `charcoal shadows`, `subtle terracotta`)?
-- [ ] O Reel começa direto na ação (micro-carimbo de 0.9s) e deixa a vinheta completa (2.2s) para o final?
+- [ ] O Reel começa direto na ação (micro-carimbo de 1.4s) e deixa a vinheta completa (2.4s) para o final?
 - [ ] O Carrossel Artigo tem no máximo 55 palavras por slide e Slide 04 em quebra dark (`#141312`)?
