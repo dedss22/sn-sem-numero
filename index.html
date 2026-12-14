@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S/N (Sem Número) — Central Oficial da Marca, Vetores &amp; Vinhetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F2EDE4;
+      --charcoal: #141312;
+      --graphite: #2A2826;
+      --taupe: #A89F91;
+      --terracotta: #C84B28;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--charcoal);
+      font-family: var(--font-display);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--taupe);
+      background: rgba(242, 237, 228, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--graphite);
+      padding: 6px 10px;
+      border: 1px solid transparent;
+    }
+    .nav a:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+    .serrated-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: var(--terracotta);
+      color: var(--paper);
+      clip-path: polygon(
+        0% 14%, 4% 0%, 8% 14%, 12% 0%, 16% 14%, 20% 0%, 24% 14%, 28% 0%, 32% 14%, 36% 0%, 40% 14%, 44% 0%, 48% 14%, 52% 0%, 56% 14%, 60% 0%, 64% 14%, 68% 0%, 72% 14%, 76% 0%, 80% 14%, 84% 0%, 88% 14%, 92% 0%, 96% 14%, 100% 0%,
+        100% 86%, 96% 100%, 92% 86%, 88% 100%, 84% 86%, 80% 100%, 76% 86%, 72% 100%, 68% 86%, 64% 100%, 60% 86%, 56% 100%, 52% 86%, 48% 100%, 44% 86%, 40% 100%, 36% 86%, 32% 100%, 28% 86%, 24% 100%, 20% 86%, 16% 100%, 12% 86%, 8% 100%, 4% 86%, 0% 100%
+      );
+    }
+
+    section { padding: 68px 0; border-bottom: 1px solid var(--taupe); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+      font-size: 1.08em;
+    }
+
+    .lead { color: var(--graphite); font-size: 17px; max-width: 56ch; margin-bottom: 24px; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--charcoal);
+      color: var(--paper);
+      border: 1px solid var(--charcoal);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 18px;
+    }
+    .btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+    .btn.ghost { background: transparent; color: var(--charcoal); }
+    .btn.ghost:hover { background: var(--charcoal); color: var(--paper); }
+
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .portal-card {
+      border: 1px solid var(--charcoal);
+      background: #ECE6DA;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portal-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .portal-card h3 { font-size: 26px; font-weight: 800; line-height: 1.05; }
+    .portal-card p { font-size: 14px; color: var(--graphite); flex: 1; }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .video-card {
+      border: 1px solid var(--taupe);
+      background: rgba(168, 159, 145, 0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-card video {
+      width: 100%;
+      max-height: 430px;
+      background: var(--charcoal);
+      border: 1px solid var(--charcoal);
+      display: block;
+    }
+
+    .agent-box {
+      background: var(--charcoal);
+      color: var(--paper);
+      padding: 32px;
+      border: 1px solid var(--charcoal);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .code-block {
+      background: var(--graphite);
+      border: 1px solid rgba(168, 159, 145, 0.35);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--paper);
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    footer {
+      padding: 36px 0 54px;
+      background: var(--charcoal);
+      color: var(--paper);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .portals-grid, .videos-grid, .agent-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand-mark">
+        <span>S/N — SEM NÚMERO</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--graphite);font-weight:400;">// CENTRAL DA MARCA</span>
+      </a>
+      <nav class="nav">
+        <a href="brandboard/identidade-oficial-07.html">Brandboard 07</a>
+        <a href="brandboard/logomarcas-e-aplicacoes.html">13 Logos SVG &amp; Aplicações</a>
+        <a href="brandboard/motion-e-imagens.html">Vinhetas &amp; Imagens</a>
+        <a href="https://github.com/dedss22/sn-sem-numero" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">DIREÇÃO OFICIAL 07 • @SEMNUMERO.ED</div>
+          <h1>Kit completo da marca <span class="serif-accent">Sem Número</span>.</h1>
+          <p class="lead">
+            Central viva de identidade visual, <strong>13 logomarcas vetorizadas em SVG</strong>, <strong>vinhetas animadas renderizadas em 1080×1920</strong> e documentação <em>Agent-First</em> para produzir Reels (Google Flow + CapCut), Carrosséis Ilustrativos e Carrosséis Artigo na mesma paleta travada <strong>60–30–10</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="brandboard/logomarcas-e-aplicacoes.html">Explorar 13 Logos Vetorizadas</a>
+            <a class="btn ghost" href="brandboard/motion-e-imagens.html">Abrir Estúdio de Vinhetas &amp; Fotos</a>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <img src="assets/brand/selo-postal-dark.svg" alt="Selo Postal Oficial S/N" style="width:100%;max-width:460px;box-shadow:0 22px 46px rgba(20,19,18,0.18);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAIS -->
+    <section>
+      <div class="wrap">
+        <div class="kicker">01 // NAVEGAÇÃO DO SISTEMA</div>
+        <h2>Três pranchas interativas prontas para <span class="serif-accent">uso diário</span>.</h2>
+
+        <div class="portals-grid">
+          <article class="portal-card">
+            <span class="portal-num">PRANCHA 01 • IDENTIDADE</span>
+            <h3>Brandboard Oficial (Direção 07)</h3>
+            <p>Manifesto, paleta travada 60–30–10 clicável, espécime tipográfico vivo, mockup real do perfil <code>@semnumero.ed</code>, vitrine completa da <code>ED. 01</code> e guia Google Flow + CapCut.</p>
+            <a class="btn" href="brandboard/identidade-oficial-07.html">Abrir Brandboard →</a>
+          </article>
+
+          <article class="portal-card">
+            <span class="portal-num">PRANCHA 02 • VETORES &amp; USO</span>
+            <h3>13 Logomarcas SVG &amp; Aplicações</h3>
+            <p>Monogramas (<code>Carvão</code>, <code>Papel</code>, <code>Terracota</code>), lockups horizontais/verticais, selos postais, carimbos puros, marca d'água, avatar IG e cenários reais de aplicação + Download/Copiar SVG.</p>
+            <a class="btn" href="brandboard/logomarcas-e-aplicacoes.html">Abrir Vetores &amp; Aplicações →</a>
+          </article>
+
+          <article class="portal-card">
+            <span class="portal-num">PRANCHA 03 • VÍDEO &amp; FOTO</span>
+            <h3>Vinhetas Animadas &amp; Testador</h3>
+            <p>Simulador interativo da abertura (<code>0.9s</code>) e fechamento (<code>2.2s</code>), arquivos <code>.mp4</code> e <code>.webm</code> transparentes para baixar e testador local para aplicar carimbos nas suas próprias imagens.</p>
+            <a class="btn" href="brandboard/motion-e-imagens.html">Abrir Estúdio Motion →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VINHETAS RENDERIZADAS -->
+    <section>
+      <div class="wrap">
+        <div class="kicker">02 // VINHETAS RENDERIZADAS (1080×1920 · 30FPS · COM ÁUDIO)</div>
+        <h2>Prontas para jogar no <span class="serif-accent">CapCut ou Reels</span>.</h2>
+
+        <div class="videos-grid">
+          <div class="video-card">
+            <span class="serrated-pill">OUTRO • CARVÃO #141312</span>
+            <video controls loop playsinline muted src="assets/motion/vinheta-outro-carvao-1080x1920.mp4"></video>
+            <a class="btn" href="assets/motion/vinheta-outro-carvao-1080x1920.mp4" download>Baixar MP4 Carvão (2.4s)</a>
+          </div>
+
+          <div class="video-card">
+            <span class="serrated-pill">OUTRO • PAPEL #F2EDE4</span>
+            <video controls loop playsinline muted src="assets/motion/vinheta-outro-papel-1080x1920.mp4"></video>
+            <a class="btn" href="assets/motion/vinheta-outro-papel-1080x1920.mp4" download>Baixar MP4 Papel (2.4s)</a>
+          </div>
+
+          <div class="video-card">
+            <span class="serrated-pill">INTRO • MICRO-CARIMBO (1.4s)</span>
+            <video controls loop playsinline muted src="assets/motion/intro-micro-carimbo-demo.mp4"></video>
+            <div style="display:flex;gap:8px;">
+              <a class="btn" href="assets/motion/intro-micro-carimbo-alpha.webm" download style="flex:1;">Baixar Overlay Alpha (.WebM)</a>
+              <a class="btn ghost" href="assets/motion/intro-micro-carimbo-demo.mp4" download style="flex:1;">Demo .MP4</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENT FIRST -->
+    <section>
+      <div class="wrap">
+        <div class="agent-box">
+          <div>
+            <div class="kicker">03 // REPOSITÓRIO AGENT-FIRST</div>
+            <h2>Pronto para qualquer IA ler e <span class="serif-accent">produzir edições</span>.</h2>
+            <p style="color:var(--taupe);font-size:15px;margin-bottom:18px;">
+              Este repositório possui <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>tokens/brand-tokens.json</code>, moldes em <code>templates/edicao-modelo/</code> e o script <code>scripts/render_vinheta.py</code> para regerar as vinhetas para qualquer <code>ED. XX</code>.
+            </p>
+            <a class="btn" href="https://github.com/dedss22/sn-sem-numero" target="_blank" rel="noopener" style="background:var(--terracotta);border-color:var(--terracotta);">Ver Repositório no GitHub ↗</a>
+          </div>
+          <div class="code-block">
+# Pedir para qualquer agente de IA:<br/>
+"Leia AGENTS.md e crie a ED. 02 sobre [sua ideia]<br/>
+em edicoes/ed-02-slug/."<br/><br/>
+# Gerar vinheta customizada para a edição:<br/>
+python scripts/render_vinheta.py --ed "ED. 02"
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:11px;">
+      <span>S/N (SEM NÚMERO) • @SEMNUMERO.ED</span>
+      <span>PALETA TRAVADA: #F2EDE4 • #141312 • #2A2826 • #A89F91 • #C84B28</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -41,12 +41,21 @@
 
 ---
 
-## 3. Como Montar Hoje no CapCut / Edits (Sem Programar)
+## 3. Arquivos Prontos & Como Gerar para Novas Edições
 
-1. Exporte os arquivos de `assets/brand/` em PNG transparente (ou use o simulador em [`brandboard/motion-e-imagens.html`](../brandboard/motion-e-imagens.html) para visualizar o timing exato).
-2. Salve um **Projeto-Molde** no CapCut chamado `SN_OUTRO_MOLDE` com os últimos `2.2s` já montados:
-   - Camada 1: Fundo `#141312` (ou `#F2EDE4`) com overlay de grão 35mm.
-   - Camada 2: `selo-postal-dark.svg` (animação entrada *Pop/Zoom leve* `0.3s`).
-   - Camada 3: `carimbo-ondulado.svg` entrando em `+0.45s` com animação *Bater/Impacto* + SFX de carimbo (`stamp thump`).
-   - Camada 4: Texto editável `ED. XX` em `Space Mono` (`#A89F91`).
-3. Em toda edição nova, você só duplica o molde e troca `ED. 01` → `ED. 02`.
+Os arquivos renderizados em `1080×1920` @ `30fps` com áudio mecânico já estão disponíveis em `assets/motion/`:
+- `vinheta-outro-carvao-1080x1920.mp4` (`2.4s`, fundo `#141312` + grão 35mm)
+- `vinheta-outro-papel-1080x1920.mp4` (`2.4s`, fundo `#F2EDE4` + grão 35mm)
+- `intro-micro-carimbo-alpha.webm` (`1.4s`, VP9 transparente com canal alpha)
+- `intro-micro-carimbo-demo.mp4` (`1.4s`, preview composto sobre cena escura)
+- `overlays/*.png` (`selo-postal-dark.png`, `selo-postal-paper.png`, `carimbo-ondulado.png`, `etiqueta-serrilhada.png`, `marca-dagua-sn.png`)
+
+Para regerar tudo automaticamente com o código de uma nova edição (ex.: `ED. 02`), execute na raiz do repositório:
+```bash
+python scripts/render_vinheta.py --ed "ED. 02"
+```
+
+### Alternativa Manual no CapCut / Edits (Sem Código)
+1. Baixe `vinheta-outro-carvao-1080x1920.mp4` (ou `papel`) + os PNGs transparentes de `assets/motion/overlays/`.
+2. Salve um **Projeto-Molde** no CapCut chamado `SN_OUTRO_MOLDE` com os últimos `2.4s` já posicionados.
+3. No início do vídeo (`0.15s`), sobreponha `etiqueta-serrilhada.png` e `carimbo-ondulado.png` por `0.9s`.

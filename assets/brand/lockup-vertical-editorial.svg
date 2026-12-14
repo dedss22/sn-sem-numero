@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 420" width="380" height="420" fill="none">
+  <!-- Lockup Vertical Pôster Editorial -->
+  <rect x="8" y="8" width="364" height="404" fill="#F2EDE4" stroke="#141312" stroke-width="2"/>
+  <rect x="18" y="18" width="344" height="384" stroke="#A89F91" stroke-width="1"/>
+  <text x="190" y="54" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="12" font-weight="700" letter-spacing="4">ENDEREÇO S/N</text>
+  <line x1="44" y1="72" x2="336" y2="72" stroke="#A89F91" stroke-opacity="0.55" stroke-width="1"/>
+  <g transform="translate(54, 102) scale(0.82)">
+    <path d="M26 50 C26 24, 54 14, 80 14 C104 14, 122 26, 124 46 L94 46 C92 37, 84 34, 75 34 C62 34, 56 40, 56 48 C56 59, 70 62, 92 67 C118 73, 132 86, 132 108 C132 135, 108 148, 76 148 C46 148, 22 133, 20 107 L52 107 C54 120, 65 126, 77 126 C91 126, 99 120, 99 110 C99 99, 86 95, 65 90 C39 84, 26 72, 26 50 Z" fill="#141312"/>
+    <polygon points="184,4 214,4 146,162 116,162" fill="#C84B28"/>
+    <path d="M198 146 L198 16 L232 16 L278 97 L278 16 L308 16 L308 146 L274 146 L228 65 L228 146 Z" fill="#141312"/>
+    <circle cx="326" cy="24" r="6" fill="#C84B28"/>
+  </g>
+  <text x="190" y="294" text-anchor="middle" fill="#141312" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="46">Sem Número</text>
+  <line x1="44" y1="322" x2="336" y2="322" stroke="#A89F91" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="95" y="344" width="190" height="30" fill="#141312"/>
+  <text x="190" y="363" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="11" letter-spacing="2.2">PORTE: LIVRE</text>
+</svg>

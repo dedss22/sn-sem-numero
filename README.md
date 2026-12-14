@@ -39,8 +39,13 @@ Cada ideia gera **1 linha completa** no perfil do Instagram:
 
 ## Vitrine Interativa & Documentação
 
+- **Site Online (GitHub Pages):** https://dedss22.github.io/sn-sem-numero/
+- **Central Oficial (`index.html`):** [`index.html`](index.html)
 - **Brandboard Oficial (Proposta 07):** [`brandboard/identidade-oficial-07.html`](brandboard/identidade-oficial-07.html)
-- **Estúdio de Motion (Intro/Outro) + Aplicação em Imagens:** [`brandboard/motion-e-imagens.html`](brandboard/motion-e-imagens.html) *(inclui simulador animado de 9:16 + testador para subir sua própria imagem e ver os carimbos aplicados na hora)*
+- **13 Logomarcas Vetorizadas & Formas de Aplicação:** [`brandboard/logomarcas-e-aplicacoes.html`](brandboard/logomarcas-e-aplicacoes.html)
+- **Estúdio de Motion + Vinhetas Renderizadas (.MP4/.WebM) + Testador:** [`brandboard/motion-e-imagens.html`](brandboard/motion-e-imagens.html)
+- **Vinhetas & Overlays Prontos:** [`assets/motion/`](assets/motion/) (`vinheta-outro-carvao-1080x1920.mp4`, `vinheta-outro-papel-1080x1920.mp4`, `intro-micro-carimbo-alpha.webm`, `intro-micro-carimbo-demo.mp4` e `overlays/*.png`)
+- **Gerador Automático de Vinheta por Edição:** `python scripts/render_vinheta.py --ed "ED. 02"`
 - **Estudo de Animação em Vídeo:** [`docs/MOTION_BUMPER.md`](docs/MOTION_BUMPER.md)
 - **Guia de Aplicação em Imagens:** [`docs/IMAGE_APPLICATION.md`](docs/IMAGE_APPLICATION.md)
 - **Workflow de Produção de Edições:** [`docs/WORKFLOW_EDICAO.md`](docs/WORKFLOW_EDICAO.md)

@@ -50,9 +50,13 @@
 | [`docs/WORKFLOW_EDICAO.md`](docs/WORKFLOW_EDICAO.md) | Passo a passo determinístico para criar uma nova edição (`ED. XX`) |
 | [`prompts/GOOGLE_FLOW_STYLE_LOCK.md`](prompts/GOOGLE_FLOW_STYLE_LOCK.md) | Blocos prontos em inglês para travar cor e estética no Flow/Imagen |
 | [`prompts/CAPCUT_COLOR_PRESET.md`](prompts/CAPCUT_COLOR_PRESET.md) | Sliders exatos de cor no CapCut/Edits e padrão de legenda |
-| [`assets/brand/`](assets/brand/) | SVGs reutilizáveis (`selo-postal-*`, `carimbo-ondulado`, `etiqueta-serrilhada`, `avatar`) |
+| [`assets/brand/`](assets/brand/) | 13 SVGs vetorizados (`monograma-sn-*`, `lockup-*`, `selo-postal-*`, `carimbo-*`, `etiqueta-serrilhada`, `marca-dagua-video`, `avatar-instagram`) |
+| [`assets/motion/`](assets/motion/) | Vinhetas renderizadas em `1080×1920` (`.mp4` Carvão/Papel, `.webm` alpha, demo e `overlays/*.png`) |
+| [`scripts/render_vinheta.py`](scripts/render_vinheta.py) | Script reprodutível para regerar vinhetas e overlays com `--ed "ED. XX"` |
+| [`index.html`](index.html) | Hub central da marca (entrypoint do GitHub Pages) |
 | [`brandboard/identidade-oficial-07.html`](brandboard/identidade-oficial-07.html) | Prancha completa interativa da identidade visual |
-| [`brandboard/motion-e-imagens.html`](brandboard/motion-e-imagens.html) | Simulador interativo da animação Intro/Outro + testador de imagens |
+| [`brandboard/logomarcas-e-aplicacoes.html`](brandboard/logomarcas-e-aplicacoes.html) | Vitrine das 13 logomarcas vetorizadas + formas de aplicação + download/cópia SVG |
+| [`brandboard/motion-e-imagens.html`](brandboard/motion-e-imagens.html) | Simulador interativo + players das vinhetas renderizadas + testador de imagens |
 | [`templates/edicao-modelo/`](templates/edicao-modelo/) | Moldes prontos (`00-brief.md` a `03-carrossel-artigo.md`) para clonar em `edicoes/` |
 | [`edicoes/`](edicoes/) | Onde ficam as edições criadas (`ed-01-<slug>/`, `ed-02-<slug>/`, ...) |
 

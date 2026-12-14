@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 60" width="340" height="60" fill="none">
+  <!-- Marca d'água sutil para canto de Reels e fotografias -->
+  <g opacity="0.82">
+    <rect x="2" y="8" width="54" height="44" rx="2" fill="#141312" fill-opacity="0.55" stroke="#F2EDE4" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="29" y="37" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-size="20" font-weight="800">S<tspan fill="#C84B28">/</tspan>N</text>
+    <text x="72" y="35" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="13" letter-spacing="2">@SEMNUMERO.ED // SEM CEP</text>
+  </g>
+</svg>
