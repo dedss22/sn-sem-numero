@@ -31,7 +31,7 @@ A identidade da **`S/N`** trata cada publicação como uma remessa de um **corre
 ## Estrutura de Cada Edição (Grid de 3 Colunas)
 
 Cada ideia gera **1 linha completa** no perfil do Instagram:
-1. **Coluna 1 — Reel (`9:16`, `1080×1920`):** Clipes no **Google Flow (Veo)** + Micro-carimbo de abertura (`0.9s`) + Vinheta final *"Carimbo Postal S/N"* (`2.2s`) + preset de cor no CapCut/Edits.
+1. **Coluna 1 — Reel (`9:16`, `1080×1920`):** Clipes no **Google Flow (Veo)** + Micro-carimbo de abertura (`1.4s`) + Vinheta final *"Carimbo Postal S/N"* (`2.4s`) + preset de cor no CapCut/Edits.
 2. **Coluna 2 — Carrossel Ilustrativo (`4:5`, `1080×1350`):** 5–7 slides visuais com arte protagonista, poucas palavras e carimbo `S/N` aplicado nas fotos.
 3. **Coluna 3 — Carrossel Artigo (`4:5`, `1080×1350`):** 6–8 slides editoriais em Papel Algodão `#F2EDE4` com Slide 04 em quebra dark `#141312`.
 

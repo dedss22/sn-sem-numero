@@ -10,6 +10,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import html
 import math
 import os
 import shutil
@@ -498,18 +499,45 @@ def render_intro_frames(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ed", default="ED. 01", help='Código da edição (ex.: "ED. 01")')
+    parser.add_argument(
+        "--out",
+        default=None,
+        help="Pasta de saída. Padrão: edicoes/ed-XX-<slug>/motion/ (ou edicoes/ed-XX/motion/ se a pasta da edição ainda não existir).",
+    )
+    parser.add_argument(
+        "--oficial",
+        action="store_true",
+        help="Grava em assets/motion/ e substitui as vinhetas oficiais exibidas no hub.",
+    )
     args = parser.parse_args()
 
     ed_label = args.ed.strip().upper()
     ed_compact = ed_label.replace(" ", "")
+    # Texto entra dentro de SVG/HTML: escapa &, < e > para não quebrar a renderização.
+    ed_label_svg = html.escape(ed_label, quote=True)
+    ed_compact_svg = html.escape(ed_compact, quote=True)
+
+    if shutil.which("ffmpeg") is None:
+        raise SystemExit("[S/N] ffmpeg não encontrado no PATH. Instale o ffmpeg (com libx264, libvpx-vp9 e libopus) e tente de novo.")
 
     repo_root = Path(__file__).resolve().parent.parent
-    motion_dir = repo_root / "assets" / "motion"
+    if args.out and args.oficial:
+        raise SystemExit("[S/N] Use --out ou --oficial, não os dois.")
+    if args.oficial:
+        motion_dir = repo_root / "assets" / "motion"
+    elif args.out:
+        motion_dir = Path(args.out).expanduser().resolve()
+    else:
+        digits = "".join(ch for ch in ed_label if ch.isdigit()) or "XX"
+        ed_slug = f"ed-{int(digits):02d}" if digits.isdigit() else "ed-XX"
+        matches = sorted((repo_root / "edicoes").glob(f"{ed_slug}-*"))
+        ed_dir = matches[0] if matches else repo_root / "edicoes" / ed_slug
+        motion_dir = ed_dir / "motion"
     overlays_dir = motion_dir / "overlays"
     overlays_dir.mkdir(parents=True, exist_ok=True)
 
     chrome_exe = find_chrome()
-    print(f"[S/N] Usando Chrome: {chrome_exe} | Edicao: {ed_label}")
+    print(f"[S/N] Usando Chrome: {chrome_exe} | Edicao: {ed_label} | Saída: {motion_dir}")
 
     with tempfile.TemporaryDirectory(prefix="sn_vinheta_") as tmp_str:
         tmp_dir = Path(tmp_str)
@@ -518,12 +546,12 @@ def main() -> None:
         stamp_dark = render_html_rgba(chrome_exe, tmp_dir, "stamp_dark", build_stamp_base_svg(True), 860, 560)
         stamp_paper = render_html_rgba(chrome_exe, tmp_dir, "stamp_paper", build_stamp_base_svg(False), 860, 560)
         slash = render_html_rgba(chrome_exe, tmp_dir, "slash", build_slash_svg(), 860, 560)
-        postmark_dark = render_html_rgba(chrome_exe, tmp_dir, "pm_dark", build_postmark_svg(ed_compact, "#F2EDE4"), 420, 220)
-        postmark_paper = render_html_rgba(chrome_exe, tmp_dir, "pm_paper", build_postmark_svg(ed_compact, "#141312"), 420, 220)
-        postmark_intro = render_html_rgba(chrome_exe, tmp_dir, "pm_intro", build_postmark_svg(ed_compact, "#F2EDE4", "rgba(20,19,18,0.4)"), 420, 220)
-        footer_dark = render_html_rgba(chrome_exe, tmp_dir, "ft_dark", build_footer_lock_svg(ed_label, True), 520, 150)
-        footer_paper = render_html_rgba(chrome_exe, tmp_dir, "ft_paper", build_footer_lock_svg(ed_label, False), 520, 150)
-        intro_pill = render_html_rgba(chrome_exe, tmp_dir, "intro_pill", build_serrated_pill_svg(f"REMESSA // {ed_label}", 440, 72), 440, 72)
+        postmark_dark = render_html_rgba(chrome_exe, tmp_dir, "pm_dark", build_postmark_svg(ed_compact_svg, "#F2EDE4"), 420, 220)
+        postmark_paper = render_html_rgba(chrome_exe, tmp_dir, "pm_paper", build_postmark_svg(ed_compact_svg, "#141312"), 420, 220)
+        postmark_intro = render_html_rgba(chrome_exe, tmp_dir, "pm_intro", build_postmark_svg(ed_compact_svg, "#F2EDE4", "rgba(20,19,18,0.4)"), 420, 220)
+        footer_dark = render_html_rgba(chrome_exe, tmp_dir, "ft_dark", build_footer_lock_svg(ed_label_svg, True), 520, 150)
+        footer_paper = render_html_rgba(chrome_exe, tmp_dir, "ft_paper", build_footer_lock_svg(ed_label_svg, False), 520, 150)
+        intro_pill = render_html_rgba(chrome_exe, tmp_dir, "intro_pill", build_serrated_pill_svg(f"REMESSA // {ed_label_svg}", 440, 72), 440, 72)
         watermark = render_html_rgba(chrome_exe, tmp_dir, "watermark", build_watermark_svg(), 420, 76)
 
         # 2. Save reusable transparent PNG overlays for CapCut / Edits / Canva
@@ -562,7 +590,7 @@ def main() -> None:
         encode_webm_alpha(alpha_frames, intro_wav, motion_dir / "intro-micro-carimbo-alpha.webm")
         encode_mp4(demo_frames, intro_wav, motion_dir / "intro-micro-carimbo-demo.mp4")
 
-    print("[S/N] Concluído com sucesso em assets/motion/!")
+    print(f"[S/N] Concluído com sucesso em {motion_dir}")
 
 
 if __name__ == "__main__":

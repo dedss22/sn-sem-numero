@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Central oficial da marca S/N (Sem Número): portfólio de vídeos e conteúdo feitos com IA, 13 logos vetoriais, vinhetas e identidade editorial." />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="S/N (Sem Número) — Central Oficial da Marca, Vetores &amp; Vinhetas" />
+  <meta property="og:description" content="Central oficial da marca S/N (Sem Número): portfólio de vídeos e conteúdo feitos com IA, 13 logos vetoriais, vinhetas e identidade editorial." />
+  <meta property="og:url" content="https://dedss22.github.io/sn-sem-numero/" />
+  <meta property="og:image" content="https://dedss22.github.io/sn-sem-numero/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#141312" />
   <title>S/N (Sem Número) — Central Oficial da Marca, Vetores &amp; Vinhetas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -242,6 +253,23 @@
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
     }
+
+    /* --- Ajustes mobile e acessibilidade (compartilhado) --- */
+    .topbar-inner { height: auto; min-height: 64px; padding-top: 8px; padding-bottom: 8px; }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; gap: 6px 16px; }
+      .topbar .nav, .topbar .nav-links {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .topbar .nav::-webkit-scrollbar, .topbar .nav-links::-webkit-scrollbar { display: none; }
+      .topbar .nav a, .topbar .nav-links a { white-space: nowrap; flex: 0 0 auto; }
+      .topbar .palette-badge { display: none; }
+    }
+    :focus-visible { outline: 2px solid #C84B28; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -307,7 +335,7 @@
           <article class="portal-card">
             <span class="portal-num">PRANCHA 03 • VÍDEO &amp; FOTO</span>
             <h3>Vinhetas Animadas &amp; Testador</h3>
-            <p>Simulador interativo da abertura (<code>0.9s</code>) e fechamento (<code>2.2s</code>), arquivos <code>.mp4</code> e <code>.webm</code> transparentes para baixar e testador local para aplicar carimbos nas suas próprias imagens.</p>
+            <p>Simulador interativo da abertura (<code>1.4s</code>) e fechamento (<code>2.4s</code>), arquivos <code>.mp4</code> e <code>.webm</code> transparentes para baixar e testador local para aplicar carimbos nas suas próprias imagens.</p>
             <a class="btn" href="brandboard/motion-e-imagens.html">Abrir Estúdio Motion →</a>
           </article>
         </div>
@@ -323,19 +351,19 @@
         <div class="videos-grid">
           <div class="video-card">
             <span class="serrated-pill">OUTRO • CARVÃO #141312</span>
-            <video controls loop playsinline muted src="assets/motion/vinheta-outro-carvao-1080x1920.mp4"></video>
+            <video controls loop playsinline muted preload="none" poster="assets/motion/posters/vinheta-outro-carvao-1080x1920.jpg" src="assets/motion/vinheta-outro-carvao-1080x1920.mp4"></video>
             <a class="btn" href="assets/motion/vinheta-outro-carvao-1080x1920.mp4" download>Baixar MP4 Carvão (2.4s)</a>
           </div>
 
           <div class="video-card">
             <span class="serrated-pill">OUTRO • PAPEL #F2EDE4</span>
-            <video controls loop playsinline muted src="assets/motion/vinheta-outro-papel-1080x1920.mp4"></video>
+            <video controls loop playsinline muted preload="none" poster="assets/motion/posters/vinheta-outro-papel-1080x1920.jpg" src="assets/motion/vinheta-outro-papel-1080x1920.mp4"></video>
             <a class="btn" href="assets/motion/vinheta-outro-papel-1080x1920.mp4" download>Baixar MP4 Papel (2.4s)</a>
           </div>
 
           <div class="video-card">
             <span class="serrated-pill">INTRO • MICRO-CARIMBO (1.4s)</span>
-            <video controls loop playsinline muted src="assets/motion/intro-micro-carimbo-demo.mp4"></video>
+            <video controls loop playsinline muted preload="none" poster="assets/motion/posters/intro-micro-carimbo-demo.jpg" src="assets/motion/intro-micro-carimbo-demo.mp4"></video>
             <div style="display:flex;gap:8px;">
               <a class="btn" href="assets/motion/intro-micro-carimbo-alpha.webm" download style="flex:1;">Baixar Overlay Alpha (.WebM)</a>
               <a class="btn ghost" href="assets/motion/intro-micro-carimbo-demo.mp4" download style="flex:1;">Demo .MP4</a>

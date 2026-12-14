@@ -7,7 +7,7 @@
 - **Etiqueta Serrilhada:** `ED. XX // CENA`
 - **Manchete (Bricolage 800 + *Instrument Italic* Terracota):** [Ex.: A fila para o *nada* oficial]
 
-## Abertura (`0.0s → 0.9s` — Micro-Carimbo Transparente)
+## Abertura (`0.0s → 1.4s` — Micro-Carimbo Transparente)
 - Entra direto na Cena 1 já rodando.
 - `0.15s`: Etiqueta `REMESSA // ED. XX` + carimbo `ENDEREÇO S/N` no canto superior direito.
 
@@ -33,7 +33,7 @@
 - **Prompt (Google Flow):**
   > [Prompt em inglês travado na paleta]
 
-## Fechamento (`últimos 2.2s` — Vinheta Carimbo Postal S/N)
+## Fechamento (`últimos 2.4s` — Vinheta Carimbo Postal S/N)
 - **Variante de Fundo:** `#141312` (Carvão) ou `#F2EDE4` (Papel)
 - **Código no Selo:** `ED. XX` • `@semnumero.ed`
 
