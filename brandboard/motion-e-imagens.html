@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S/N (Sem Número) — Estúdio de Motion (Intro/Outro) &amp; Aplicação em Imagens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F2EDE4;
+      --charcoal: #141312;
+      --graphite: #2A2826;
+      --taupe: #A89F91;
+      --terracotta: #C84B28;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--charcoal);
+      font-family: var(--font-display);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 237, 228, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+      font-weight: 400;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--graphite);
+      padding: 6px 10px;
+      border: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      border-color: var(--charcoal);
+      color: var(--charcoal);
+    }
+
+    .serrated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: var(--terracotta);
+      color: var(--paper);
+      clip-path: polygon(
+        0% 14%, 4% 0%, 8% 14%, 12% 0%, 16% 14%, 20% 0%, 24% 14%, 28% 0%, 32% 14%, 36% 0%, 40% 14%, 44% 0%, 48% 14%, 52% 0%, 56% 14%, 60% 0%, 64% 14%, 68% 0%, 72% 14%, 76% 0%, 80% 14%, 84% 0%, 88% 14%, 92% 0%, 96% 14%, 100% 0%,
+        100% 86%, 96% 100%, 92% 86%, 88% 100%, 84% 86%, 80% 100%, 76% 86%, 72% 100%, 68% 86%, 64% 100%, 60% 86%, 56% 100%, 52% 86%, 48% 100%, 44% 86%, 40% 100%, 36% 86%, 32% 100%, 28% 86%, 24% 100%, 20% 86%, 16% 100%, 12% 86%, 8% 100%, 4% 86%, 0% 100%
+      );
+    }
+
+    .serrated-pill.dark { background: var(--charcoal); color: var(--paper); }
+
+    section { padding: 72px 0; border-bottom: 1px solid var(--taupe); }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--taupe);
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+
+    h1 { font-size: clamp(38px, 4.8vw, 64px); }
+    h2 { font-size: clamp(28px, 3.4vw, 44px); }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+      font-size: 1.08em;
+    }
+
+    .lead {
+      max-width: 68ch;
+      color: var(--graphite);
+      font-size: 16px;
+      margin-top: 12px;
+    }
+
+    /* Motion Studio Grid */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .stage-panel {
+      border: 1px solid var(--taupe);
+      background: rgba(168, 159, 145, 0.1);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stage-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+      border: 1px solid var(--taupe);
+      padding: 4px 8px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--charcoal);
+      background: var(--charcoal);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--charcoal);
+    }
+
+    .btn.ghost:hover {
+      background: var(--charcoal);
+      color: var(--paper);
+    }
+
+    .btn.ghost.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--paper);
+    }
+
+    .mono-input {
+      background: var(--paper);
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 8px 10px;
+      width: 96px;
+      text-transform: uppercase;
+    }
+
+    /* 9:16 Phone Stage */
+    .phone-frame {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: var(--charcoal);
+      border: 2px solid var(--charcoal);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 46px rgba(20, 19, 18, 0.2);
+    }
+
+    /* Intro Stage Animations */
+    .intro-scene-bg {
+      position: absolute;
+      inset: 0;
+      animation: slowDrift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowDrift {
+      from { transform: scale(1.0) translateY(0); }
+      to { transform: scale(1.06) translateY(-8px); }
+    }
+
+    .intro-pill-anim {
+      position: absolute;
+      top: 52px;
+      left: 18px;
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+
+    .intro-stamp-anim {
+      position: absolute;
+      top: 38px;
+      right: 12px;
+      width: 118px;
+      opacity: 0;
+      transform: scale(1.32) rotate(-18deg);
+    }
+
+    .intro-caption-demo {
+      position: absolute;
+      bottom: 68px;
+      left: 20px;
+      right: 20px;
+      text-align: center;
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(20, 19, 18, 0.9);
+    }
+
+    .intro-caption-demo span {
+      color: var(--terracotta);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .phone-frame.play-intro .intro-pill-anim {
+      animation: pillSnap 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .phone-frame.play-intro .intro-stamp-anim {
+      animation: stampSnap 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pillSnap {
+      0% { opacity: 0; transform: translateX(-18px); }
+      14% { opacity: 1; transform: translateX(0); }
+      82% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(-10px); }
+    }
+
+    @keyframes stampSnap {
+      0%, 10% { opacity: 0; transform: scale(1.38) rotate(-20deg); }
+      26% { opacity: 0.95; transform: scale(1) rotate(-11deg); }
+      82% { opacity: 0.95; transform: scale(1) rotate(-11deg); }
+      100% { opacity: 0; transform: scale(0.96) rotate(-11deg); }
+    }
+
+    /* Outro Bumper Stage */
+    .outro-stage {
+      transition: background-color 0.25s ease;
+    }
+
+    .outro-stage.paper-mode {
+      background: var(--paper);
+      color: var(--charcoal);
+    }
+
+    .outro-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .outro-stamp-card {
+      width: 256px;
+      position: relative;
+      opacity: 0;
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .outro-slash {
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    .outro-postmark {
+      position: absolute;
+      top: -28px;
+      right: -14px;
+      width: 112px;
+      opacity: 0;
+      transform: scale(1.55) rotate(-22deg);
+    }
+
+    .outro-footer-lock {
+      margin-top: 22px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .outro-footer-lock .handle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+      margin-top: 8px;
+    }
+
+    .outro-stage.paper-mode .outro-footer-lock .handle { color: var(--graphite); }
+
+    .outro-stage.play-outro .outro-inner {
+      animation: frameShake 2.2s linear forwards;
+    }
+    .outro-stage.play-outro .outro-stamp-card {
+      animation: cardDrop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .outro-stage.play-outro .outro-slash {
+      animation: slashIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .outro-stage.play-outro .outro-postmark {
+      animation: postmarkHit 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .outro-stage.play-outro .outro-footer-lock {
+      animation: lockIn 2.2s ease-out forwards;
+    }
+
+    @keyframes cardDrop {
+      0%, 8% { opacity: 0; transform: scale(1.14) rotate(-4deg); }
+      24%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes slashIn {
+      0%, 18% { opacity: 0; transform: translateY(14px); }
+      32%, 100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes postmarkHit {
+      0%, 30% { opacity: 0; transform: scale(1.6) rotate(-24deg); }
+      40% { opacity: 1; transform: scale(0.96) rotate(-10deg); }
+      46%, 100% { opacity: 1; transform: scale(1) rotate(-11deg); }
+    }
+
+    @keyframes frameShake {
+      0%, 38% { transform: translate(0, 0); }
+      40% { transform: translate(-2px, 2px); }
+      42% { transform: translate(2px, -1px); }
+      44%, 100% { transform: translate(0, 0); }
+    }
+
+    @keyframes lockIn {
+      0%, 48% { opacity: 0; transform: translateY(8px); }
+      62%, 100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Timeline Table */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tl-card {
+      border: 1px solid var(--taupe);
+      padding: 14px;
+      background: var(--paper);
+    }
+
+    .tl-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .tl-card h4 { font-size: 14px; margin-bottom: 4px; }
+    .tl-card p { font-size: 12.5px; color: var(--graphite); }
+
+    /* Image Applications Showcase */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--graphite);
+    }
+
+    .canvas-45 {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--taupe);
+      background: var(--charcoal);
+    }
+
+    .canvas-916 {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--charcoal);
+      background: var(--charcoal);
+    }
+
+    /* Mode B Perforated Frame */
+    .stamp-frame-paper {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--paper);
+      border: 1px solid var(--taupe);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .perforated-photo-box {
+      padding: 10px;
+      background-color: var(--charcoal);
+      background-image:
+        radial-gradient(circle at 7px 0, var(--paper) 3.5px, transparent 4px),
+        radial-gradient(circle at 7px 100%, var(--paper) 3.5px, transparent 4px),
+        radial-gradient(circle at 0 7px, var(--paper) 3.5px, transparent 4px),
+        radial-gradient(circle at 100% 7px, var(--paper) 3.5px, transparent 4px);
+      background-size: 14px 100%, 14px 100%, 100% 14px, 100% 14px;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+      position: relative;
+    }
+
+    /* Interactive Image Tester */
+    .tester-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .tester-controls {
+      border: 1px solid var(--taupe);
+      padding: 24px;
+      background: rgba(168, 159, 145, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--graphite);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--charcoal);
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--charcoal);
+    }
+
+    .tester-stage {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--charcoal);
+      background: var(--charcoal);
+    }
+
+    .tester-stage.is-reel { aspect-ratio: 9 / 16; max-width: 310px; }
+    .tester-stage.is-paper { background: var(--paper); }
+
+    .tester-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(0.86) sepia(0.08);
+    }
+
+    footer {
+      padding: 36px 0 54px;
+      background: var(--charcoal);
+      color: var(--paper);
+    }
+
+    @media (max-width: 1060px) {
+      .motion-grid, .tester-grid { grid-template-columns: 1fr; }
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .apps-grid, .timeline-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="identidade-oficial-07.html" class="brand-link">
+        <span>S/N — SEM NÚMERO</span>
+        <span class="brand-sub">// MOTION &amp; IMAGENS (DIR. 07)</span>
+      </a>
+      <nav class="nav">
+        <a href="#motion">01. Animação Vídeo</a>
+        <a href="#imagens">02. Aplicação em Imagens</a>
+        <a href="#testador">03. Testador Local</a>
+        <a href="identidade-oficial-07.html">Brandboard Completo →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <div class="wrap">
+        <div class="sec-kicker">DIREÇÃO OFICIAL 07 • ESTUDO DE MOTION &amp; OVERLAYS</div>
+        <h1>Como a marca <span class="serif-accent">entra no vídeo</span> e carimba as imagens.</h1>
+        <p class="lead">
+          Em Reels, colocar um logotipo fechado no segundo <code>0.0</code> derruba a retenção. Por isso, a assinatura da <strong>S/N</strong> opera em dois tempos: um <strong>Micro-Carimbo Transparente (0.9s)</strong> por cima da Cena 1 do Google Flow e a <strong>Vinheta "Carimbo Postal S/N" (2.2s)</strong> fechando o vídeo.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01. ESTÚDIO DE MOTION -->
+    <section id="motion">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 // ESTÚDIO DE ANIMAÇÃO PARA VÍDEOS (9:16)</div>
+            <h2>Abertura sutil, fechamento <span class="serif-accent">memorável</span>.</h2>
+          </div>
+          <div class="controls-row">
+            <label style="font-family:var(--font-mono);font-size:11px;">EDIÇÃO:</label>
+            <input id="edInput" class="mono-input" type="text" value="ED. 01" maxlength="10" />
+            <button id="sfxToggle" class="btn ghost" type="button">Som Carimbo: OFF</button>
+          </div>
+        </div>
+
+        <div class="motion-grid">
+          <!-- INTRO -->
+          <div class="stage-panel">
+            <div class="stage-header">
+              <div class="stage-title">A) Abertura — Micro-Carimbo (0.9s)</div>
+              <span class="stage-badge">SOBRE CENA 1 (SEM TELA PRETA)</span>
+            </div>
+
+            <div id="introPhone" class="phone-frame play-intro">
+              <!-- Animated Cinema SVG Scene (Google Flow simulation) -->
+              <svg class="intro-scene-bg" viewBox="0 0 360 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                <rect width="360" height="640" fill="#141312"/>
+                <rect x="0" y="380" width="360" height="260" fill="#2A2826"/>
+                <!-- Warm glowing window -->
+                <rect x="92" y="130" width="176" height="260" fill="#F2EDE4" fill-opacity="0.14" stroke="#A89F91" stroke-opacity="0.35"/>
+                <line x1="180" y1="130" x2="180" y2="390" stroke="#141312" stroke-width="5"/>
+                <line x1="92" y1="260" x2="268" y2="260" stroke="#141312" stroke-width="5"/>
+                <!-- Terracotta neon/door sign -->
+                <rect x="136" y="310" width="88" height="32" rx="2" fill="#C84B28" fill-opacity="0.9"/>
+                <text x="180" y="330" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="11" letter-spacing="2">S/N</text>
+                <!-- Subtle silhouette -->
+                <circle cx="180" cy="435" r="24" fill="#141312"/>
+                <path d="M142 540 C142 480, 218 480, 218 540 Z" fill="#141312"/>
+              </svg>
+
+              <div class="intro-pill-anim">
+                <span class="serrated-pill js-ed-pill">REMESSA // ED. 01</span>
+              </div>
+
+              <div class="intro-stamp-anim">
+                <svg viewBox="0 0 220 120" width="100%">
+                  <g stroke="#C84B28" stroke-width="2" fill="none">
+                    <path d="M98 36 Q116 26 134 36 T170 36 T206 36"/>
+                    <path d="M98 50 Q116 40 134 50 T170 50 T206 50"/>
+                    <path d="M98 64 Q116 54 134 64 T170 64 T206 64"/>
+                  </g>
+                  <circle cx="62" cy="58" r="46" stroke="#C84B28" stroke-width="2.2" fill="rgba(20,19,18,0.35)"/>
+                  <circle cx="62" cy="58" r="38" stroke="#C84B28" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+                  <text x="62" y="45" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="8" font-weight="700">ENDEREÇO</text>
+                  <text x="62" y="65" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-size="19" font-weight="800">S/N</text>
+                  <text x="62" y="79" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="7" class="js-ed-stamp">SEM CEP • ED.01</text>
+                </svg>
+              </div>
+
+              <div class="intro-caption-demo">
+                “Existem portas que só existem no <span>intervalo</span>.”
+              </div>
+            </div>
+
+            <div class="controls-row" style="justify-content:center;">
+              <button id="replayIntro" class="btn" type="button">↻ Replay Abertura (0.9s)</button>
+            </div>
+          </div>
+
+          <!-- OUTRO -->
+          <div class="stage-panel">
+            <div class="stage-header">
+              <div class="stage-title">B) Fechamento — Carimbo Postal (2.2s)</div>
+              <span class="stage-badge">TELA FINAL OFICIAL</span>
+            </div>
+
+            <div id="outroPhone" class="phone-frame outro-stage play-outro">
+              <div class="outro-inner">
+                <div class="outro-stamp-card">
+                  <svg id="outroStampSvg" viewBox="0 0 420 270" width="100%" fill="none">
+                    <rect x="2" y="2" width="416" height="266" stroke="#A89F91" stroke-opacity="0.5" stroke-width="1" fill="none"/>
+                    <text x="20" y="28" fill="#A89F91" font-family="'Space Mono', monospace" font-size="10" letter-spacing="1.5">CORREIO EDITORIAL // S/N</text>
+                    <line x1="20" y1="38" x2="400" y2="38" stroke="#A89F91" stroke-opacity="0.3" stroke-width="1"/>
+
+                    <g transform="translate(34, 62)">
+                      <path class="js-sn-ink" d="M22 42 C22 20, 45 12, 67 12 C88 12, 102 22, 104 39 L79 39 C77 31, 70 29, 63 29 C52 29, 47 34, 47 40 C47 50, 59 52, 77 56 C99 61, 111 72, 111 91 C111 113, 91 124, 64 124 C38 124, 18 111, 17 90 L44 90 C46 101, 55 106, 65 106 C76 106, 83 101, 83 92 C83 83, 72 80, 55 75 C33 70, 22 60, 22 42 Z" fill="#F2EDE4"/>
+                      <polygon class="outro-slash" points="154,3 180,3 122,136 96,136" fill="#C84B28"/>
+                      <path class="js-sn-ink" d="M166 122 L166 14 L195 14 L234 81 L234 14 L259 14 L259 122 L230 122 L191 54 L191 122 Z" fill="#F2EDE4"/>
+                      <circle cx="274" cy="20" r="5" fill="#C84B28"/>
+                    </g>
+
+                    <text x="34" y="236" class="js-sn-ink" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="30">Sem Número</text>
+                  </svg>
+
+                  <div class="outro-postmark">
+                    <svg viewBox="0 0 220 120" width="100%">
+                      <g stroke="#C84B28" stroke-width="2.2" fill="none">
+                        <path d="M98 36 Q116 26 134 36 T170 36 T206 36"/>
+                        <path d="M98 50 Q116 40 134 50 T170 50 T206 50"/>
+                        <path d="M98 64 Q116 54 134 64 T170 64 T206 64"/>
+                      </g>
+                      <circle cx="62" cy="58" r="46" stroke="#C84B28" stroke-width="2.2" fill="none"/>
+                      <circle cx="62" cy="58" r="38" stroke="#C84B28" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+                      <text x="62" y="45" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="8" font-weight="700">ENDEREÇO</text>
+                      <text x="62" y="65" text-anchor="middle" class="js-sn-ink" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-size="19" font-weight="800">S/N</text>
+                      <text x="62" y="79" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="7" class="js-ed-stamp">SEM CEP • ED.01</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="outro-footer-lock">
+                  <span class="serrated-pill js-ed-pill">PORTE: LIVRE // ED. 01</span>
+                  <div class="handle">@SEMNUMERO.ED</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-row" style="justify-content:center;">
+              <button id="replayOutro" class="btn" type="button">↻ Replay Vinheta (2.2s)</button>
+              <button id="themeCharcoal" class="btn ghost active" type="button">Fundo Carvão</button>
+              <button id="themePaper" class="btn ghost" type="button">Fundo Papel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-strip">
+          <div class="tl-card">
+            <div class="tl-time">0.00s – 0.20s</div>
+            <h4>Corte Seco de Cinema</h4>
+            <p>Sai direto da última cena do Flow para a base texturizada <code>#141312</code> ou <code>#F2EDE4</code>, sem fade lento.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-time">0.20s – 0.65s</div>
+            <h4>Queda do Selo + Barra /</h4>
+            <p>O bloco <strong>S/N</strong> entra com leve rotação (-4° → 0°) e a barra terracota risca o centro.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-time">0.65s – 1.15s</div>
+            <h4>Batida do Carimbo Postal</h4>
+            <p>Carimbo circular + ondas terracota batem no canto com tremor de 2px e SFX mecânico seco.</p>
+          </div>
+          <div class="tl-card">
+            <div class="tl-time">1.15s – 2.20s</div>
+            <h4>Trava de Assinatura</h4>
+            <p><em>Sem Número</em>, <code>ED. XX</code> e <code>@semnumero.ed</code> estabilizam para leitura clara antes do loop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. APLICAÇÃO NAS IMAGENS -->
+    <section id="imagens">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 // APLICAÇÃO OFICIAL SOBRE IMAGENS E SLIDES</div>
+            <h2>4 modos exatos de <span class="serif-accent">vestir</span> qualquer arte ou foto.</h2>
+          </div>
+        </div>
+
+        <div class="apps-grid">
+          <!-- 1. CAPA REEL 9:16 -->
+          <div class="app-card">
+            <div class="app-label">01 • Capa do Reel (9:16)</div>
+            <div class="canvas-916">
+              <svg viewBox="0 0 270 480" width="100%" height="100%">
+                <rect width="270" height="480" fill="#141312"/>
+                <circle cx="135" cy="195" r="78" fill="#2A2826"/>
+                <rect x="92" y="135" width="86" height="128" fill="#F2EDE4" fill-opacity="0.16" stroke="#A89F91" stroke-opacity="0.4"/>
+                <circle cx="135" cy="199" r="14" fill="#C84B28"/>
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#141312" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#141312" stop-opacity="0.94"/>
+                  </linearGradient>
+                </defs>
+                <rect y="200" width="270" height="280" fill="url(#g1)"/>
+                <!-- 4:5 Safe Zone Guides -->
+                <rect x="10" y="72" width="250" height="336" stroke="#A89F91" stroke-opacity="0.3" stroke-dasharray="3 4" fill="none"/>
+              </svg>
+              <div style="position:absolute;top:82px;left:18px;"><span class="serrated-pill">ED. 01 // CENA</span></div>
+              <div style="position:absolute;top:74px;right:10px;width:82px;opacity:0.9;">
+                <svg viewBox="0 0 220 120" width="100%"><circle cx="62" cy="58" r="46" stroke="#C84B28" stroke-width="2.5" fill="none"/><text x="62" y="65" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque'" font-size="22" font-weight="800">S/N</text></svg>
+              </div>
+              <div style="position:absolute;bottom:86px;left:20px;right:20px;color:#F2EDE4;">
+                <div style="font-size:22px;font-weight:800;line-height:1.02;">O prédio sem <span class="serif-accent">número</span> na rua 7</div>
+                <div style="font-family:var(--font-mono);font-size:9px;color:#A89F91;margin-top:8px;">@SEMNUMERO.ED • ZONA SEGURA 4:5</div>
+              </div>
+            </div>
+            <p class="app-desc">Textos e carimbo sempre dentro da zona central `4:5` para não cortar no grid do perfil.</p>
+          </div>
+
+          <!-- 2. ILUSTRATIVO MODO A -->
+          <div class="app-card">
+            <div class="app-label">02 • Ilustrativo Modo A (Full-Bleed)</div>
+            <div class="canvas-45">
+              <svg viewBox="0 0 320 400" width="100%" height="100%">
+                <rect width="320" height="400" fill="#2A2826"/>
+                <path d="M0 280 Q160 220 320 270 L320 400 L0 400 Z" fill="#141312"/>
+                <rect x="96" y="74" width="128" height="176" fill="#F2EDE4"/>
+                <rect x="108" y="88" width="104" height="148" fill="#141312"/>
+                <circle cx="160" cy="158" r="24" fill="#C84B28"/>
+              </svg>
+              <div style="position:absolute;top:16px;left:16px;"><span class="serrated-pill dark">ED. 01 // PRANCHA</span></div>
+              <div style="position:absolute;top:12px;right:-16px;width:116px;">
+                <svg viewBox="0 0 220 120" width="100%"><g stroke="#C84B28" stroke-width="2.5" fill="none"><path d="M98 36 Q116 26 134 36 T170 36"/><path d="M98 52 Q116 42 134 52 T170 52"/></g><circle cx="62" cy="58" r="44" stroke="#C84B28" stroke-width="2.5" fill="rgba(20,19,18,0.4)"/><text x="62" y="66" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque'" font-size="22" font-weight="800">S/N</text></svg>
+              </div>
+              <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent, rgba(20,19,18,0.94));color:#F2EDE4;">
+                <div style="font-size:21px;font-weight:800;line-height:1.05;">Toda fila cria um <span class="serif-accent">país</span> provisório.</div>
+                <div style="font-family:var(--font-mono);font-size:9px;color:#A89F91;margin-top:8px;">01 / 06 • @SEMNUMERO.ED</div>
+              </div>
+            </div>
+            <p class="app-desc">Imagem em 100% do quadro, gradiente só na base e carimbo ondulado cruzando a borda direita.</p>
+          </div>
+
+          <!-- 3. ILUSTRATIVO MODO B -->
+          <div class="app-card">
+            <div class="app-label">03 • Ilustrativo Modo B (Selo Postal)</div>
+            <div class="stamp-frame-paper">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9px;color:#2A2826;">
+                <span>REF: S/N-04</span>
+                <span>AMOSTRA FÍSICA</span>
+              </div>
+              <div class="perforated-photo-box">
+                <svg viewBox="0 0 260 190" width="100%" style="display:block;">
+                  <rect width="260" height="190" fill="#2A2826"/>
+                  <ellipse cx="130" cy="145" rx="68" ry="14" fill="#141312"/>
+                  <rect x="104" y="42" width="52" height="100" rx="4" fill="#F2EDE4"/>
+                  <rect x="116" y="64" width="28" height="14" fill="#C84B28"/>
+                </svg>
+                <div style="position:absolute;bottom:-14px;right:-10px;width:88px;">
+                  <svg viewBox="0 0 120 120" width="100%"><circle cx="60" cy="60" r="46" stroke="#C84B28" stroke-width="2.5" fill="rgba(242,237,228,0.75)"/><text x="60" y="67" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque'" font-size="22" font-weight="800">S/N</text></svg>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:700;color:#141312;line-height:1.15;">Item 04 — Chave que só abre lembranças.</div>
+                <div style="font-family:var(--font-mono);font-size:9px;color:#2A2826;margin-top:6px;">PESO: 14G • CEP: S/N • 04 / 06</div>
+              </div>
+            </div>
+            <p class="app-desc">Papel `#F2EDE4` respirando em volta da foto em moldura picotada, ideal para fichas e detalhes.</p>
+          </div>
+
+          <!-- 4. CAPA ARTIGO -->
+          <div class="app-card">
+            <div class="app-label">04 • Capa do Artigo (4:5 Editorial)</div>
+            <div class="stamp-frame-paper" style="padding:18px;border-color:#141312;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #A89F91;padding-bottom:8px;">
+                <span class="serrated-pill">ED. 01 // ENSAIO</span>
+                <span style="font-family:var(--font-mono);font-size:9px;color:#2A2826;">2 MIN</span>
+              </div>
+              <div style="font-size:21px;font-weight:800;line-height:1.02;color:#141312;margin:8px 0;">
+                Por que guardamos objetos que nunca <span class="serif-accent">usaremos</span>?
+              </div>
+              <div style="position:relative;border:1px solid #A89F91;">
+                <svg viewBox="0 0 260 130" width="100%" style="display:block;">
+                  <rect width="260" height="130" fill="#141312"/>
+                  <rect x="40" y="28" width="180" height="74" fill="#2A2826" stroke="#A89F91" stroke-opacity="0.4"/>
+                  <circle cx="130" cy="65" r="22" fill="#F2EDE4"/>
+                  <rect x="122" y="57" width="16" height="16" fill="#C84B28"/>
+                </svg>
+                <div style="position:absolute;top:-16px;right:-10px;width:74px;">
+                  <svg viewBox="0 0 120 120" width="100%"><circle cx="60" cy="60" r="46" stroke="#C84B28" stroke-width="2.5" fill="rgba(242,237,228,0.85)"/><text x="60" y="67" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque'" font-size="22" font-weight="800">S/N</text></svg>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9px;color:#2A2826;">
+                <span>@SEMNUMERO.ED</span>
+                <span>01 / 07 →</span>
+              </div>
+            </div>
+            <p class="app-desc">Coluna clara do grid: manchete forte no topo + 1 única foto recortada embaixo com carimbo na quina.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TESTADOR LOCAL DE IMAGEM -->
+    <section id="testador">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 // TESTADOR LOCAL AO VIVO</div>
+            <h2>Teste sua própria imagem do <span class="serif-accent">Flow / Whisk</span> aqui.</h2>
+          </div>
+        </div>
+
+        <div class="tester-grid">
+          <div class="tester-controls">
+            <div class="field">
+              <label for="imgUpload">1. Escolha uma imagem do seu computador</label>
+              <input id="imgUpload" type="file" accept="image/*" />
+            </div>
+
+            <div class="field">
+              <label>2. Modo de Aplicação</label>
+              <div class="controls-row">
+                <button class="btn ghost active js-mode" data-mode="illus-a" type="button">Ilustrativo Full</button>
+                <button class="btn ghost js-mode" data-mode="illus-b" type="button">Selo Picotado</button>
+                <button class="btn ghost js-mode" data-mode="article" type="button">Capa Artigo</button>
+                <button class="btn ghost js-mode" data-mode="reel" type="button">Capa Reel 9:16</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="headlineInput">3. Manchete de Teste</label>
+              <input id="headlineInput" type="text" value="Objetos que recusam número de porta." />
+            </div>
+
+            <p style="font-size:13px;color:var(--graphite);">
+              Tudo roda localmente no seu navegador (nenhum arquivo é enviado para servidores externos). Aplicamos automaticamente um leve tratamento quente (`saturate 0.86`, `contrast 1.06`) para simular o preset de película da S/N.
+            </p>
+          </div>
+
+          <div>
+            <div id="testerStage" class="tester-stage">
+              <img id="testerImg" class="tester-img" alt="Preview da sua imagem" style="display:none;" />
+              <div id="testerPlaceholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#A89F91;font-family:var(--font-mono);font-size:12px;">
+                SUBA UMA IMAGEM AO LADO PARA VER O CARIMBO S/N APLICADO AO VIVO
+              </div>
+              <div id="testerOverlay" style="position:absolute;inset:0;pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <span id="testerPill" class="serrated-pill">ED. 01 // PRANCHA</span>
+                  <div style="width:94px;">
+                    <svg viewBox="0 0 220 120" width="100%">
+                      <g stroke="#C84B28" stroke-width="2.4" fill="none"><path d="M98 36 Q116 26 134 36 T170 36"/><path d="M98 52 Q116 42 134 52 T170 52"/></g>
+                      <circle cx="62" cy="58" r="44" stroke="#C84B28" stroke-width="2.4" fill="rgba(20,19,18,0.28)"/>
+                      <text x="62" y="65" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque'" font-size="22" font-weight="800">S/N</text>
+                    </svg>
+                  </div>
+                </div>
+                <div style="background:linear-gradient(transparent, rgba(20,19,18,0.92));margin:-20px;padding:48px 20px 20px;color:#F2EDE4;">
+                  <div id="testerTitle" style="font-size:24px;font-weight:800;line-height:1.05;">Objetos que recusam número de porta.</div>
+                  <div style="font-family:var(--font-mono);font-size:10px;color:#A89F91;margin-top:8px;">@SEMNUMERO.ED • S/N</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:11px;">
+      <span>S/N (SEM NÚMERO) • @SEMNUMERO.ED</span>
+      <span>DIREÇÃO 07 • MOTION &amp; APLICAÇÃO EM IMAGENS</span>
+    </div>
+  </footer>
+
+  <script>
+    const edInput = document.getElementById('edInput');
+    const sfxToggle = document.getElementById('sfxToggle');
+    let sfxOn = false;
+
+    function updateEdText() {
+      const val = (edInput.value || 'ED. 01').toUpperCase();
+      document.querySelectorAll('.js-ed-pill').forEach((el) => {
+        if (el.textContent.includes('PORTE')) el.textContent = `PORTE: LIVRE // ${val}`;
+        else el.textContent = `REMESSA // ${val}`;
+      });
+      document.querySelectorAll('.js-ed-stamp').forEach((el) => {
+        el.textContent = `SEM CEP • ${val.replace(/\s+/g, '')}`;
+      });
+    }
+
+    edInput.addEventListener('input', updateEdText);
+
+    function playStampSound() {
+      if (!sfxOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(145, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.35, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (_) {}
+    }
+
+    sfxToggle.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      sfxToggle.textContent = `Som Carimbo: ${sfxOn ? 'ON' : 'OFF'}`;
+      sfxToggle.classList.toggle('active', sfxOn);
+    });
+
+    function triggerAnim(el, cls, sfxDelayMs) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      if (sfxDelayMs) setTimeout(playStampSound, sfxDelayMs);
+    }
+
+    document.getElementById('replayIntro').addEventListener('click', () => {
+      triggerAnim(document.getElementById('introPhone'), 'play-intro', 280);
+    });
+
+    document.getElementById('replayOutro').addEventListener('click', () => {
+      triggerAnim(document.getElementById('outroPhone'), 'play-outro', 750);
+    });
+
+    const outroPhone = document.getElementById('outroPhone');
+    const themeCharcoal = document.getElementById('themeCharcoal');
+    const themePaper = document.getElementById('themePaper');
+
+    function setOutroTheme(paper) {
+      outroPhone.classList.toggle('paper-mode', paper);
+      themeCharcoal.classList.toggle('active', !paper);
+      themePaper.classList.toggle('active', paper);
+      document.querySelectorAll('#outroPhone .js-sn-ink').forEach((el) => {
+        el.setAttribute('fill', paper ? '#141312' : '#F2EDE4');
+      });
+      triggerAnim(outroPhone, 'play-outro', 750);
+    }
+
+    themeCharcoal.addEventListener('click', () => setOutroTheme(false));
+    themePaper.addEventListener('click', () => setOutroTheme(true));
+
+    // Local image tester
+    const imgUpload = document.getElementById('imgUpload');
+    const testerImg = document.getElementById('testerImg');
+    const testerPlaceholder = document.getElementById('testerPlaceholder');
+    const testerStage = document.getElementById('testerStage');
+    const testerTitle = document.getElementById('testerTitle');
+    const testerPill = document.getElementById('testerPill');
+    const headlineInput = document.getElementById('headlineInput');
+
+    imgUpload.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        testerImg.src = ev.target.result;
+        testerImg.style.display = 'block';
+        testerPlaceholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    headlineInput.addEventListener('input', () => {
+      testerTitle.textContent = headlineInput.value || 'Objetos que recusam número de porta.';
+    });
+
+    document.querySelectorAll('.js-mode').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.js-mode').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        testerStage.classList.toggle('is-reel', mode === 'reel');
+        testerStage.classList.toggle('is-paper', mode === 'illus-b' || mode === 'article');
+        testerImg.style.padding = mode === 'illus-b' ? '28px 28px 92px 28px' : mode === 'article' ? '150px 24px 48px 24px' : '0';
+        testerPill.textContent = mode === 'reel' ? 'ED. 01 // CENA' : mode === 'article' ? 'ED. 01 // ENSAIO' : 'ED. 01 // PRANCHA';
+      });
+    });
+  </script>
+</body>
+</html>

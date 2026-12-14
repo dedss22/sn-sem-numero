@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S/N (Sem Número) — Proposta 07: Editorial Experimental / Cult Contemporâneo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F2EDE4;
+      --charcoal: #141312;
+      --graphite: #2A2826;
+      --taupe: #A89F91;
+      --terracotta: #C84B28;
+
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--charcoal);
+      font-family: var(--font-display);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--charcoal);
+      line-height: 1.45;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle analog paper grain overlay using inline SVG turbulence */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.078  0 0 0 0 0.075  0 0 0 0 0.071  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Typography Utilities */
+    .f-display { font-family: var(--font-display); }
+    .f-serif { font-family: var(--font-serif); }
+    .f-mono { font-family: var(--font-mono); }
+    .italic { font-style: italic; }
+
+    /* Serrated Edge Utilities */
+    .stamp-edge-light {
+      position: relative;
+      background-color: var(--paper);
+      border: 1px solid var(--taupe);
+      box-shadow: 0 12px 30px rgba(20, 19, 18, 0.08);
+    }
+
+    .stamp-perforated {
+      position: relative;
+      padding: 14px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 8px 0, var(--charcoal) 4.5px, transparent 5px),
+        radial-gradient(circle at 8px 100%, var(--charcoal) 4.5px, transparent 5px),
+        radial-gradient(circle at 0 8px, var(--charcoal) 4.5px, transparent 5px),
+        radial-gradient(circle at 100% 8px, var(--charcoal) 4.5px, transparent 5px);
+      background-size: 16px 100%, 16px 100%, 100% 16px, 100% 16px;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    }
+
+    .stamp-perforated-on-paper {
+      position: relative;
+      padding: 16px;
+      background-color: var(--charcoal);
+      color: var(--paper);
+      background-image:
+        radial-gradient(circle at 9px 0, var(--paper) 4.5px, transparent 5px),
+        radial-gradient(circle at 9px 100%, var(--paper) 4.5px, transparent 5px),
+        radial-gradient(circle at 0 9px, var(--paper) 4.5px, transparent 5px),
+        radial-gradient(circle at 100% 9px, var(--paper) 4.5px, transparent 5px);
+      background-size: 18px 100%, 18px 100%, 100% 18px, 100% 18px;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    }
+
+    .serrated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background-color: var(--terracotta);
+      color: var(--paper);
+      clip-path: polygon(
+        0% 12%, 4% 0%, 8% 12%, 12% 0%, 16% 12%, 20% 0%, 24% 12%, 28% 0%, 32% 12%, 36% 0%, 40% 12%, 44% 0%, 48% 12%, 52% 0%, 56% 12%, 60% 0%, 64% 12%, 68% 0%, 72% 12%, 76% 0%, 80% 12%, 84% 0%, 88% 12%, 92% 0%, 96% 12%, 100% 0%,
+        100% 88%, 96% 100%, 92% 88%, 88% 100%, 84% 88%, 80% 100%, 76% 88%, 72% 100%, 68% 88%, 64% 100%, 60% 88%, 56% 100%, 52% 88%, 48% 100%, 44% 88%, 40% 100%, 36% 88%, 32% 100%, 28% 88%, 24% 100%, 20% 88%, 16% 100%, 12% 88%, 8% 100%, 4% 88%, 0% 100%
+      );
+    }
+
+    .serrated-pill.dark {
+      background-color: var(--charcoal);
+      color: var(--paper);
+    }
+
+    .serrated-pill.light {
+      background-color: var(--paper);
+      color: var(--charcoal);
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(242, 237, 228, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 64px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+
+    .brand-mini-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--graphite);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--graphite);
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--charcoal);
+      color: var(--charcoal);
+      background-color: rgba(168, 159, 145, 0.16);
+    }
+
+    .palette-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .palette-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 19, 18, 0.25);
+    }
+
+    /* Section Header */
+    section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .sec-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--taupe);
+    }
+
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    .sec-title .serif-pop {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--terracotta);
+    }
+
+    .sec-lead {
+      font-size: 17px;
+      color: var(--graphite);
+      max-width: 68ch;
+      line-height: 1.55;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 56px 0 72px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+      border: 1px solid var(--taupe);
+      padding: 4px 10px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(46px, 6.2vw, 84px);
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      color: var(--charcoal);
+      margin-bottom: 26px;
+    }
+
+    .hero-headline .huge-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+      color: var(--terracotta);
+      letter-spacing: -0.02em;
+      padding: 0 4px;
+    }
+
+    .hero-headline .tiny-interjection {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      vertical-align: middle;
+      background-color: var(--charcoal);
+      color: var(--paper);
+      padding: 5px 9px;
+      transform: rotate(-3deg);
+      margin: 0 6px;
+    }
+
+    .hero-manifesto {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      padding: 22px 24px;
+      background-color: rgba(168, 159, 145, 0.14);
+      border: 1px solid var(--taupe);
+      border-left: 5px solid var(--terracotta);
+      margin-bottom: 28px;
+    }
+
+    .manifesto-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .manifesto-text {
+      font-size: 16px;
+      color: var(--graphite);
+      line-height: 1.58;
+    }
+
+    .manifesto-text strong {
+      color: var(--charcoal);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+    }
+
+    .hero-meta-strip span strong {
+      color: var(--charcoal);
+    }
+
+    /* Hero Stamp Box */
+    .hero-stamp-stage {
+      position: relative;
+    }
+
+    .hero-stamp-card {
+      padding: 24px;
+    }
+
+    .stamp-inner-box {
+      border: 1.5px solid var(--paper);
+      padding: 26px 22px 22px;
+      position: relative;
+    }
+
+    .stamp-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+      border-bottom: 1px dashed rgba(168, 159, 145, 0.45);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stamp-sub-lockups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .sub-lockup-box {
+      border: 1px solid var(--taupe);
+      background-color: var(--paper);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sub-lockup-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--graphite);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      transform: rotate(6deg);
+      z-index: 4;
+      box-shadow: 4px 6px 0 rgba(20, 19, 18, 0.25);
+    }
+
+    /* SECTION 02: SYSTEM & TOKENS */
+    .ratio-bar {
+      display: grid;
+      grid-template-columns: 60fr 30fr 10fr;
+      height: 44px;
+      border: 1.5px solid var(--charcoal);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--taupe);
+      background-color: var(--paper);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0 var(--charcoal);
+      border-color: var(--charcoal);
+    }
+
+    .swatch-color {
+      height: 124px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px;
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .swatch-pct {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border: 1px solid currentColor;
+    }
+
+    .swatch-copy-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.85;
+    }
+
+    .swatch-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swatch-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--charcoal);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      color: var(--graphite);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    /* Typography Specimen */
+    .type-specimen-box {
+      border: 1.5px solid var(--charcoal);
+      background-color: var(--paper);
+      margin-bottom: 44px;
+    }
+
+    .type-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background-color: var(--charcoal);
+      color: var(--paper);
+    }
+
+    .type-toolbar-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid var(--taupe);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--paper);
+    }
+
+    .type-live-stage {
+      padding: 32px 28px;
+      border-bottom: 1px dashed var(--taupe);
+    }
+
+    .type-live-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--charcoal);
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .type-live-sub {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(22px, 2.5vw, 32px);
+      color: var(--terracotta);
+    }
+
+    .type-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .type-col {
+      padding: 24px;
+      border-right: 1px solid var(--taupe);
+    }
+
+    .type-col:last-child {
+      border-right: none;
+    }
+
+    .type-col-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--terracotta);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .type-sample-1 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .type-sample-2 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .type-sample-3 {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .type-charset {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+      opacity: 0.85;
+    }
+
+    /* Graphic Kit */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kit-card {
+      border: 1px solid var(--taupe);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      background-color: rgba(168, 159, 145, 0.08);
+    }
+
+    .kit-card-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--charcoal);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .kit-card-desc {
+      font-size: 12px;
+      color: var(--graphite);
+    }
+
+    /* SECTION 03: INSTAGRAM PROFILE MOCKUP */
+    .ig-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .ig-phone-shell {
+      border: 2px solid var(--charcoal);
+      background-color: var(--paper);
+      box-shadow: 10px 10px 0 var(--charcoal);
+      overflow: hidden;
+    }
+
+    .ig-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--taupe);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--charcoal);
+    }
+
+    .ig-app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px dashed var(--taupe);
+    }
+
+    .ig-handle-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ig-profile-top {
+      padding: 20px 18px 14px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .ig-avatar-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--paper);
+    }
+
+    .ig-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+    }
+
+    .ig-stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--charcoal);
+    }
+
+    .ig-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--graphite);
+    }
+
+    .ig-bio {
+      padding: 0 18px 16px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--graphite);
+    }
+
+    .ig-bio strong {
+      color: var(--charcoal);
+      font-size: 14px;
+    }
+
+    .ig-bio-link {
+      color: var(--terracotta);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .ig-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      padding: 0 18px 18px;
+    }
+
+    .ig-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: center;
+      border: 1px solid var(--charcoal);
+    }
+
+    .ig-btn.primary {
+      background-color: var(--charcoal);
+      color: var(--paper);
+    }
+
+    .ig-btn.secondary {
+      background-color: transparent;
+      color: var(--charcoal);
+    }
+
+    .ig-highlights {
+      display: flex;
+      gap: 18px;
+      padding: 4px 18px 18px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .ig-hl-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 64px;
+    }
+
+    .ig-hl-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid var(--taupe);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--paper);
+    }
+
+    .ig-hl-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--graphite);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ig-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .ig-tab {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--taupe);
+    }
+
+    .ig-tab.active {
+      color: var(--charcoal);
+      border-bottom: 2px solid var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* 3-col Grid ED. 01 */
+    .ig-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background-color: var(--taupe);
+      padding: 3px;
+    }
+
+    .ig-grid-tile {
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--paper);
+    }
+
+    .ig-type-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      background-color: rgba(20, 19, 18, 0.82);
+      color: var(--paper);
+      padding: 3px 5px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* IG Rationale Sidebar */
+    .ig-rationale-card {
+      border: 1px solid var(--taupe);
+      padding: 26px;
+      background-color: rgba(168, 159, 145, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rationale-item {
+      border-left: 2px solid var(--terracotta);
+      padding-left: 14px;
+    }
+
+    .rationale-item h4 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .rationale-item p {
+      font-size: 14px;
+      color: var(--graphite);
+    }
+
+    /* SECTION 04: VITRINE ED. 01 */
+    .ed-banner {
+      background-color: var(--charcoal);
+      color: var(--paper);
+      padding: 26px 30px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid var(--charcoal);
+    }
+
+    .ed-banner-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 56px;
+      line-height: 0.9;
+      color: var(--terracotta);
+    }
+
+    .ed-banner h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .ed-banner p {
+      font-size: 14px;
+      color: var(--taupe);
+      max-width: 65ch;
+    }
+
+    .piece-block {
+      margin-bottom: 64px;
+    }
+
+    .piece-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--charcoal);
+    }
+
+    .piece-title {
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .piece-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+    }
+
+    /* Reel 9:16 4-frame showcase */
+    .reel-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .reel-frame-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reel-frame-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--graphite);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .reel-9-16 {
+      aspect-ratio: 9 / 16;
+      border: 1.5px solid var(--charcoal);
+      position: relative;
+      overflow: hidden;
+      background-color: var(--charcoal);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 5px 5px 0 rgba(20, 19, 18, 0.16);
+    }
+
+    /* Carousel 4:5 grids */
+    .carousel-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 420px));
+      gap: 28px;
+      justify-content: start;
+    }
+
+    .carousel-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .slide-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slide-caption {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--graphite);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slide-4-5 {
+      aspect-ratio: 4 / 5;
+      border: 1.5px solid var(--charcoal);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 rgba(20, 19, 18, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-4-5.light-bg {
+      background-color: var(--paper);
+      color: var(--charcoal);
+    }
+
+    .slide-4-5.dark-bg {
+      background-color: var(--charcoal);
+      color: var(--paper);
+    }
+
+    /* SECTION 05: VIDEO DIRECTION GUIDE */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .prompt-box {
+      background-color: var(--charcoal);
+      color: var(--paper);
+      border: 1.5px solid var(--charcoal);
+      padding: 26px;
+      position: relative;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(168, 159, 145, 0.45);
+    }
+
+    .copy-prompt-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      background-color: var(--terracotta);
+      color: var(--paper);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .copy-prompt-btn:hover {
+      background-color: var(--paper);
+      color: var(--charcoal);
+    }
+
+    .prompt-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--paper);
+      white-space: pre-wrap;
+    }
+
+    .prompt-code .hl {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .rules-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .rule-card {
+      border: 1px solid var(--taupe);
+      padding: 18px;
+      background-color: rgba(168, 159, 145, 0.08);
+    }
+
+    .rule-card-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rule-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .rule-card p {
+      font-size: 13px;
+      color: var(--graphite);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      background-color: var(--charcoal);
+      color: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--charcoal);
+      color: var(--paper);
+      border: 1px solid var(--terracotta);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      z-index: 10000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .ig-layout,
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatches-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reel-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .carousel-3col,
+      .carousel-2col {
+        grid-template-columns: 1fr;
+      }
+      .type-columns {
+        grid-template-columns: 1fr;
+      }
+      .type-col {
+        border-right: none;
+        border-bottom: 1px solid var(--taupe);
+      }
+      .kit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .swatches-grid,
+      .reel-strip,
+      .rules-stack,
+      .kit-grid {
+        grid-template-columns: 1fr;
+      }
+      .ed-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+  <div id="toast" class="toast">Copiado!</div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#topo" class="brand-mini">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-label="Monograma S/N">
+          <rect x="1" y="1" width="34" height="34" fill="#141312" />
+          <path d="M9 12.5C9 10 11.5 8.5 14 8.5C16.5 8.5 18 9.8 18 11.4C18 13.8 13 13.8 13 16.5C13 18.2 14.8 19.2 17 19.2" stroke="#F2EDE4" stroke-width="2.2" stroke-linecap="square"/>
+          <line x1="22.5" y1="7" x2="13.5" y2="29" stroke="#C84B28" stroke-width="2.4"/>
+          <path d="M19.5 27.5V16.8L26.5 27.5V16.8" stroke="#F2EDE4" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <div>
+          <div style="font-weight:800;font-size:14px;line-height:1;">S/N — SEM NÚMERO</div>
+          <div class="brand-mini-tag">PROPOSTA 07 // CULT EXPERIMENTAL</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação da proposta">
+        <a href="#identidade">01. Identidade</a>
+        <a href="#sistema">02. Sistema</a>
+        <a href="#instagram">03. @semnumero.ed</a>
+        <a href="#ed01">04. Vitrine ED. 01</a>
+        <a href="#video-guia">05. Guia Vídeo</a>
+      </nav>
+
+      <div class="palette-badge" title="Regra 60-30-10 estritamente aplicada">
+        <span class="palette-dots">
+          <span style="background:#F2EDE4"></span>
+          <span style="background:#141312"></span>
+          <span style="background:#2A2826"></span>
+          <span style="background:#A89F91"></span>
+          <span style="background:#C84B28"></span>
+        </span>
+        60·30·10 LOCK
+      </div>
+    </div>
+  </header>
+
+  <!-- 01. HERO / CAPA DA IDENTIDADE -->
+  <section id="topo" class="hero">
+    <div class="wrap">
+      <div id="identidade" class="hero-grid">
+        <div>
+          <div class="hero-kicker-row">
+            <span class="serrated-pill">DIREÇÃO 07 // CULT CONTEMPORÂNEO</span>
+            <span class="hero-kicker-code">MSCHF × IT'S NICE THAT // ENDEREÇO S/N</span>
+          </div>
+
+          <h1 class="hero-headline">
+            Onde moram as ideias que
+            <span class="huge-italic">recusam</span>
+            <span class="tiny-interjection">S/N</span>
+            número de porta.
+          </h1>
+
+          <div class="hero-manifesto">
+            <div class="manifesto-num">MANIFESTO // 00</div>
+            <p class="manifesto-text">
+              <strong>S/N (Sem Número)</strong> é um portfólio visual autoral e arquivo de ideias soltas sobre ficção, cultura, comportamento e curiosidades absurdas. Nesta direção <strong>Editorial Experimental / Cult Contemporâneo</strong>, a marca opera como um correio clandestino de ensaios ilustrados: contrastes bruscos de escala, selos postais de <em>“Endereço S/N”</em>, etiquetas serrilhadas e ironia elegante sobre uma base tátil de papel e carvão.
+            </p>
+          </div>
+
+          <div class="hero-meta-strip">
+            <span><strong>PERFIL:</strong> @semnumero.ed</span>
+            <span><strong>VOZ:</strong> Ironia leve + reflexão real</span>
+            <span><strong>TIPOGRAFIA:</strong> Bricolage + Instrument Italic + Space Mono</span>
+          </div>
+        </div>
+
+        <!-- Exclusive SVG Logo + Monogram in Perforated Postal Stamp -->
+        <div class="hero-stamp-stage">
+          <span class="serrated-pill dark floating-sticker">REMESSA AUTORIZADA • 07</span>
+
+          <div class="stamp-perforated-on-paper hero-stamp-card">
+            <div class="stamp-inner-box">
+              <div class="stamp-top-bar">
+                <span>CORREIO EDITORIAL // S/N</span>
+                <span>PORTE: LIVRE</span>
+              </div>
+
+              <!-- Primary SVG Logotype + Monogram + Postal Cancel -->
+              <svg viewBox="0 0 460 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo e Monograma exclusivo S/N Sem Número em selo postal">
+                <defs>
+                  <filter id="stamp-grit">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                </defs>
+
+                <!-- Subtle background coordinates grid -->
+                <g stroke="#A89F91" stroke-opacity="0.22" stroke-width="0.75">
+                  <line x1="0" y1="60" x2="460" y2="60"/>
+                  <line x1="0" y1="210" x2="460" y2="210"/>
+                  <line x1="230" y1="0" x2="230" y2="280" stroke-dasharray="3 4"/>
+                </g>
+
+                <!-- Wavy postal cancellation lines on right -->
+                <g stroke="#C84B28" stroke-width="2" fill="none" opacity="0.88" filter="url(#stamp-grit)">
+                  <path d="M265 48 Q285 36 305 48 T345 48 T385 48 T425 48"/>
+                  <path d="M265 62 Q285 50 305 62 T345 62 T385 62 T425 62"/>
+                  <path d="M265 76 Q285 64 305 76 T345 76 T385 76 T425 76"/>
+                  <path d="M265 90 Q285 78 305 90 T345 90 T385 90 T425 90"/>
+                </g>
+
+                <!-- Circular Postmark Seal overlapping top right -->
+                <g transform="translate(345, 72) rotate(-11)" filter="url(#stamp-grit)">
+                  <circle cx="0" cy="0" r="46" stroke="#C84B28" stroke-width="2" fill="none"/>
+                  <circle cx="0" cy="0" r="38" stroke="#C84B28" stroke-width="0.9" stroke-dasharray="2 3" fill="none"/>
+                  <text x="0" y="-12" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="1.4">ENDEREÇO</text>
+                  <text x="0" y="7" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-size="18" font-weight="800">S/N</text>
+                  <text x="0" y="22" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="7.5" letter-spacing="1">SEM CEP • ED.01</text>
+                </g>
+
+                <!-- Sculptural Primary S/N Monogram -->
+                <g transform="translate(24, 52)">
+                  <!-- S shape: bold experimental geometry -->
+                  <path d="M26 50 C26 24, 54 14, 80 14 C104 14, 122 26, 124 46 L94 46 C92 37, 84 34, 75 34 C62 34, 56 40, 56 48 C56 59, 70 62, 92 67 C118 73, 132 86, 132 108 C132 135, 108 148, 76 148 C46 148, 22 133, 20 107 L52 107 C54 120, 65 126, 77 126 C91 126, 99 120, 99 110 C99 99, 86 95, 65 90 C39 84, 26 72, 26 50 Z" fill="#F2EDE4"/>
+
+                  <!-- Dramatic Terracotta Slash (/) slicing the monogram -->
+                  <polygon points="184,4 214,4 146,162 116,162" fill="#C84B28"/>
+
+                  <!-- N shape with asymmetrical serif-inspired notch -->
+                  <path d="M198 146 L198 16 L232 16 L278 97 L278 16 L308 16 L308 146 L274 146 L228 65 L228 146 Z" fill="#F2EDE4"/>
+                  <!-- Experimental registration cut -->
+                  <circle cx="326" cy="24" r="6" fill="#C84B28"/>
+                </g>
+
+                <!-- Wordmark Strip at bottom -->
+                <g transform="translate(24, 238)">
+                  <text x="0" y="0" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="30">Sem Número</text>
+                  <text x="172" y="-3" fill="#A89F91" font-family="'Space Mono', monospace" font-size="11" letter-spacing="1.5">— @SEMNUMERO.ED</text>
+                </g>
+
+                <!-- Corner crop ticks -->
+                <g stroke="#A89F91" stroke-width="1">
+                  <path d="M6 16 V6 H16"/>
+                  <path d="M444 6 H454 V16"/>
+                  <path d="M6 264 V274 H16"/>
+                  <path d="M444 274 H454 V264"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Secondary Lockups -->
+          <div class="stamp-sub-lockups">
+            <div class="sub-lockup-box">
+              <div class="sub-lockup-label">Selo Carimbo Circular</div>
+              <svg viewBox="0 0 180 76" width="100%" height="62" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(38,38)">
+                  <circle cx="0" cy="0" r="32" fill="#141312"/>
+                  <circle cx="0" cy="0" r="27" stroke="#A89F91" stroke-dasharray="2 2.5" stroke-width="1" fill="none"/>
+                  <text x="0" y="5" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="16">S/N</text>
+                  <line x1="-18" y1="16" x2="18" y2="-16" stroke="#C84B28" stroke-width="1.8"/>
+                </g>
+                <text x="82" y="34" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="15">SEM</text>
+                <text x="82" y="52" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="19">Número</text>
+              </svg>
+            </div>
+
+            <div class="sub-lockup-box">
+              <div class="sub-lockup-label">Etiqueta de Lombada</div>
+              <svg viewBox="0 0 180 76" width="100%" height="62" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="12" width="172" height="52" fill="none" stroke="#141312" stroke-width="1.5"/>
+                <rect x="4" y="12" width="52" height="52" fill="#C84B28"/>
+                <text x="30" y="45" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="20">S/N</text>
+                <text x="68" y="34" fill="#141312" font-family="'Space Mono', monospace" font-weight="700" font-size="10">ARQUIVO CULT</text>
+                <text x="68" y="51" fill="#2A2826" font-family="'Space Mono', monospace" font-size="9">ENDEREÇO S/N</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. SISTEMA VISUAL & TOKENS -->
+  <section id="sistema">
+    <div class="wrap">
+      <div class="sec-meta">
+        <span class="sec-index">02 // SISTEMA VISUAL &amp; TOKENS</span>
+        <span class="f-mono" style="font-size:11px; color:var(--graphite);">CLIQUE NOS CARTÕES PARA COPIAR O HEX</span>
+      </div>
+
+      <h2 class="sec-title">Paleta travada <span class="serif-pop">60 · 30 · 10</span> &amp; Espécime Vivo</h2>
+      <p class="sec-lead" style="margin-bottom:32px;">
+        Proibição absoluta de branco puro, preto puro ou cores neon. Toda a irreverência do estilo nasce do atrito entre papel algodão quente, carvão profundo e disparos precisos de terracota editorial.
+      </p>
+
+      <!-- 60-30-10 Proportion Bar -->
+      <div class="ratio-bar" role="img" aria-label="Proporção 60% Papel Algodão, 30% Carvão e Grafite, 10% Terracota">
+        <div class="ratio-seg" style="background:#F2EDE4; color:#141312;">
+          <span>60% BASE CLARA</span>
+          <span>PAPEL ALGODÃO</span>
+        </div>
+        <div class="ratio-seg" style="background:#141312; color:#F2EDE4;">
+          <span>30% CONTRASTE</span>
+          <span>CARVÃO / GRAFITE</span>
+        </div>
+        <div class="ratio-seg" style="background:#C84B28; color:#F2EDE4; justify-content:center;">
+          <span>10%</span>
+        </div>
+      </div>
+
+      <!-- 5 Interactive Color Swatches -->
+      <div class="swatches-grid">
+        <div class="swatch-card" data-hex="#F2EDE4" onclick="copyHex('#F2EDE4', this)">
+          <div class="swatch-color" style="background:#F2EDE4; color:#141312;">
+            <span class="swatch-pct">60%</span>
+            <span class="swatch-copy-hint">COPIAR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Papel Algodão</div>
+            <div class="swatch-hex">#F2EDE4</div>
+            <div class="swatch-role">Base clara dominante, fundos de leitura, selos e margens generosas.</div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#141312" onclick="copyHex('#141312', this)">
+          <div class="swatch-color" style="background:#141312; color:#F2EDE4;">
+            <span class="swatch-pct">20%</span>
+            <span class="swatch-copy-hint">COPIAR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvão Quente</div>
+            <div class="swatch-hex">#141312</div>
+            <div class="swatch-role">Tinta principal, blocos de quebra dark e molduras de alto contraste.</div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#2A2826" onclick="copyHex('#2A2826', this)">
+          <div class="swatch-color" style="background:#2A2826; color:#F2EDE4;">
+            <span class="swatch-pct">10%</span>
+            <span class="swatch-copy-hint">COPIAR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Grafite</div>
+            <div class="swatch-hex">#2A2826</div>
+            <div class="swatch-role">Corpo de texto longo, legendas e planos médios em ilustrações.</div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#A89F91" onclick="copyHex('#A89F91', this)">
+          <div class="swatch-color" style="background:#A89F91; color:#141312;">
+            <span class="swatch-pct">LINHAS</span>
+            <span class="swatch-copy-hint">COPIAR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Areia / Taupe</div>
+            <div class="swatch-hex">#A89F91</div>
+            <div class="swatch-role">Fios 1px, picotes de selo, paginação, metadados e grades sutis.</div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#C84B28" onclick="copyHex('#C84B28', this)">
+          <div class="swatch-color" style="background:#C84B28; color:#F2EDE4;">
+            <span class="swatch-pct">MÁX 10%</span>
+            <span class="swatch-copy-hint">COPIAR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Terracota Editorial</div>
+            <div class="swatch-hex">#C84B28</div>
+            <div class="swatch-role">Única cor-assinatura: carimbos postais, etiquetas serrilhadas e cortes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Type Specimen -->
+      <div class="type-specimen-box">
+        <div class="type-toolbar">
+          <span class="f-mono" style="font-size:11px; letter-spacing:0.08em;">ESPÉCIME TIPOGRÁFICO INTERATIVO // EDITE O TEXTO ABAIXO</span>
+          <div class="type-toolbar-btns">
+            <button class="preset-btn active" onclick="setSpecimenPreset(0, this)">Contraste Cult</button>
+            <button class="preset-btn" onclick="setSpecimenPreset(1, this)">Selo Postal</button>
+            <button class="preset-btn" onclick="setSpecimenPreset(2, this)">Ironia Editorial</button>
+          </div>
+        </div>
+
+        <div class="type-live-stage">
+          <input id="specimenMain" class="type-live-input" type="text" value="A beleza das coisas sem CEP." aria-label="Editor de título tipográfico" />
+          <div id="specimenSub" class="type-live-sub">“Se não há número na porta, o carteiro precisa improvisar.” — Ed. 01</div>
+        </div>
+
+        <div class="type-columns">
+          <div class="type-col">
+            <div class="type-col-tag">01. Display &amp; Corpo // Bricolage Grotesque</div>
+            <div class="type-sample-1">Irreverência estrutural 800</div>
+            <div class="type-charset">Aa Bb Cc Dd Ee Ff Gg 0123456789 S/N ?!&amp; — Expressividade variável com peso forte para títulos de choque.</div>
+          </div>
+          <div class="type-col">
+            <div class="type-col-tag">02. Destaque Poético // Instrument Serif (Itálico)</div>
+            <div class="type-sample-2">Sarcasmo elegante</div>
+            <div class="type-charset">Aa Bb Cc Dd Ee Ff — Usada em itálico no meio de frases grotescas para gerar tensão editorial instantânea.</div>
+          </div>
+          <div class="type-col">
+            <div class="type-col-tag">03. Metadados &amp; Selos // Space Mono</div>
+            <div class="type-sample-3">REMESSA #004 // ENDEREÇO S/N<br/>ARQUIVO DE CURIOSIDADES</div>
+            <div class="type-charset">0123456789 // [] — Carimbos postais, códigos de lote, legendas de carrossel e paginação.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Graphic Kit -->
+      <div class="kit-grid">
+        <div class="kit-card">
+          <svg width="110" height="84" viewBox="0 0 110 84" fill="none">
+            <rect x="6" y="6" width="98" height="72" fill="#F2EDE4" stroke="#141312" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="55" cy="42" r="24" stroke="#C84B28" stroke-width="1.5"/>
+            <text x="55" y="40" text-anchor="middle" fill="#141312" font-family="'Space Mono', monospace" font-size="8" font-weight="700">ENDEREÇO</text>
+            <text x="55" y="51" text-anchor="middle" fill="#C84B28" font-family="'Bricolage Grotesque', sans-serif" font-size="12" font-weight="800">S/N</text>
+          </svg>
+          <div>
+            <div class="kit-card-title">Selo Postal S/N</div>
+            <div class="kit-card-desc">Moldura picotada para capas de Reels e avatares.</div>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <svg width="130" height="84" viewBox="0 0 130 84" fill="none">
+            <g transform="rotate(-5 65 42)">
+              <polygon points="8,24 12,18 16,24 20,18 24,24 28,18 32,24 36,18 40,24 44,18 48,24 52,18 56,24 60,18 64,24 68,18 72,24 76,18 80,24 84,18 88,24 92,18 96,24 100,18 104,24 108,18 112,24 116,18 122,24 122,60 116,66 112,60 108,66 104,60 100,66 96,60 92,66 88,60 84,66 80,60 76,66 72,60 68,66 64,60 60,66 56,60 52,66 48,60 44,66 40,60 36,66 32,60 28,66 24,60 20,66 16,60 12,66 8,60" fill="#C84B28"/>
+              <text x="65" y="46" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="11" font-weight="700">ED. 01 // OK</text>
+            </g>
+          </svg>
+          <div>
+            <div class="kit-card-title">Etiqueta Serrilhada</div>
+            <div class="kit-card-desc">Adesivo inclinado para tags de edição e alertas.</div>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <svg width="130" height="84" viewBox="0 0 130 84" fill="none">
+            <path d="M10 26 Q24 16 38 26 T66 26 T94 26 T122 26" stroke="#141312" stroke-width="1.8"/>
+            <path d="M10 42 Q24 32 38 42 T66 42 T94 42 T122 42" stroke="#C84B28" stroke-width="1.8"/>
+            <path d="M10 58 Q24 48 38 58 T66 58 T94 58 T122 58" stroke="#141312" stroke-width="1.8"/>
+            <circle cx="34" cy="42" r="20" stroke="#C84B28" stroke-width="1.5" fill="#F2EDE4" fill-opacity="0.75"/>
+            <text x="34" y="46" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="10" font-weight="700">S/N</text>
+          </svg>
+          <div>
+            <div class="kit-card-title">Carimbo Ondulado</div>
+            <div class="kit-card-desc">Cancelamento postal cruzando imagens e títulos.</div>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <svg width="130" height="84" viewBox="0 0 130 84" fill="none">
+            <text x="14" y="54" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="44">01</text>
+            <text x="64" y="34" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="22">vs.</text>
+            <text x="64" y="54" fill="#2A2826" font-family="'Space Mono', monospace" font-size="9">ESCALA 4:1</text>
+            <line x1="14" y1="66" x2="116" y2="66" stroke="#A89F91" stroke-width="1"/>
+          </svg>
+          <div>
+            <div class="kit-card-title">Choque de Escala</div>
+            <div class="kit-card-desc">Números gigantes colidindo com anotações micro.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. MOCKUP REALISTA DO PERFIL DO INSTAGRAM -->
+  <section id="instagram">
+    <div class="wrap">
+      <div class="sec-meta">
+        <span class="sec-index">03 // PRESENÇA DIGITAL · INSTAGRAM</span>
+        <span class="f-mono" style="font-size:11px; color:var(--graphite);">MOCKUP @SEMNUMERO.ED — GRID ED. 01</span>
+      </div>
+
+      <h2 class="sec-title">Vitrine Social <span class="serif-pop">@semnumero.ed</span></h2>
+      <p class="sec-lead" style="margin-bottom:36px;">
+        O feed funciona como uma mesa de arquivo postal: o centro recebe o Reel com selo escuro de alto impacto, flanqueado por dois formatos 4:5 em papel algodão que mantêm o respiro da galeria.
+      </p>
+
+      <div class="ig-layout">
+        <!-- Realistic IG Profile Mockup -->
+        <div class="ig-phone-shell">
+          <div class="ig-status-bar">
+            <span>19:47</span>
+            <span>● ● ● S/N TELECOM</span>
+            <span>84%</span>
+          </div>
+
+          <div class="ig-app-header">
+            <div class="ig-handle-title">
+              <span>semnumero.ed</span>
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="8" fill="#C84B28"/>
+                <path d="M5.5 9.2L7.8 11.5L12.5 6.8" stroke="#F2EDE4" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </div>
+            <div class="f-mono" style="font-size:11px; color:var(--graphite);">[ + ]  [ ≡ ]</div>
+          </div>
+
+          <div class="ig-profile-top">
+            <div class="ig-avatar-ring">
+              <!-- Avatar SVG -->
+              <svg viewBox="0 0 84 84" width="84" height="84" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%;">
+                <rect width="84" height="84" fill="#141312"/>
+                <circle cx="42" cy="42" r="35" stroke="#A89F91" stroke-dasharray="2.5 2.5" stroke-width="1" fill="none"/>
+                <text x="42" y="48" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="24">S/N</text>
+                <line x1="18" y1="62" x2="66" y2="22" stroke="#C84B28" stroke-width="2.8"/>
+                <text x="42" y="69" text-anchor="middle" fill="#A89F91" font-family="'Space Mono', monospace" font-size="6.5" letter-spacing="1">END. S/N</text>
+              </svg>
+            </div>
+
+            <div class="ig-stats">
+              <div>
+                <div class="ig-stat-num">03</div>
+                <div class="ig-stat-lbl">Edições</div>
+              </div>
+              <div>
+                <div class="ig-stat-num">14,8k</div>
+                <div class="ig-stat-lbl">Leitores</div>
+              </div>
+              <div>
+                <div class="ig-stat-num">S/N</div>
+                <div class="ig-stat-lbl">Endereço</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ig-bio">
+            <strong>S/N — Sem Número</strong><br/>
+            Portfólio visual &amp; arquivo de ideias sem CEP.<br/>
+            Ficção, cultura, comportamento e curiosidades absurdas.<br/>
+            Remessa postal semanal • Caixa: <em>Endereço S/N</em><br/>
+            <span class="ig-bio-link">↗ dossie.semnumero.ed/ed-01</span>
+          </div>
+
+          <div class="ig-actions">
+            <div class="ig-btn primary">Seguir arquivo</div>
+            <div class="ig-btn secondary">Enviar pauta</div>
+            <div class="ig-btn secondary">↓</div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="ig-highlights">
+            <div class="ig-hl-item">
+              <div class="ig-hl-circle">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                  <rect x="4" y="7" width="28" height="22" fill="#141312"/>
+                  <text x="18" y="21" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="8" font-weight="700">ED.01</text>
+                </svg>
+              </div>
+              <span class="ig-hl-label">Edição 01</span>
+            </div>
+
+            <div class="ig-hl-item">
+              <div class="ig-hl-circle">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="14" stroke="#C84B28" stroke-width="1.5" fill="none"/>
+                  <text x="18" y="22" text-anchor="middle" fill="#141312" font-family="'Instrument Serif', serif" font-style="italic" font-size="14">M</text>
+                </svg>
+              </div>
+              <span class="ig-hl-label">Manifesto</span>
+            </div>
+
+            <div class="ig-hl-item">
+              <div class="ig-hl-circle">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                  <path d="M8 12 H28 V26 H8 Z" stroke="#141312" stroke-width="1.4" fill="none"/>
+                  <path d="M8 12 L18 20 L28 12" stroke="#C84B28" stroke-width="1.4" fill="none"/>
+                </svg>
+              </div>
+              <span class="ig-hl-label">Cartas</span>
+            </div>
+
+            <div class="ig-hl-item">
+              <div class="ig-hl-circle">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                  <rect x="10" y="6" width="16" height="24" stroke="#141312" stroke-width="1.4" fill="none"/>
+                  <circle cx="18" cy="18" r="3" fill="#C84B28"/>
+                </svg>
+              </div>
+              <span class="ig-hl-label">Achados</span>
+            </div>
+          </div>
+
+          <div class="ig-tabs">
+            <div class="ig-tab active">⊞ GRADE ED.01</div>
+            <div class="ig-tab">▶ REELS</div>
+            <div class="ig-tab">✉ MARCADOS</div>
+          </div>
+
+          <!-- 3-Column Feed Row: ED. 01 -->
+          <div class="ig-grid-3">
+            <!-- Tile 1: Carrossel Artigo -->
+            <div class="ig-grid-tile">
+              <span class="ig-type-badge">❐ ARTIGO</span>
+              <svg viewBox="0 0 240 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="300" fill="#F2EDE4"/>
+                <rect x="14" y="14" width="212" height="272" fill="none" stroke="#A89F91" stroke-width="1"/>
+                <text x="24" y="34" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">ED. 01 // ENSAIO</text>
+                <text x="24" y="96" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="25">O elogio do</text>
+                <text x="24" y="128" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="34">endereço</text>
+                <text x="24" y="156" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="25">que não existe.</text>
+                <line x1="24" y1="184" x2="216" y2="184" stroke="#141312" stroke-width="1"/>
+                <rect x="24" y="202" width="66" height="44" fill="#141312"/>
+                <text x="57" y="229" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="16">S/N</text>
+                <text x="102" y="218" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">CASAS SEM CEP,</text>
+                <text x="102" y="232" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">ANDAR 13 &amp; MAPAS.</text>
+                <text x="24" y="272" fill="#A89F91" font-family="'Space Mono', monospace" font-size="8">@SEMNUMERO.ED</text>
+              </svg>
+            </div>
+
+            <!-- Tile 2: Reel 9:16 Cover cropped -->
+            <div class="ig-grid-tile">
+              <span class="ig-type-badge">▶ REEL</span>
+              <svg viewBox="0 0 240 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="300" fill="#141312"/>
+                <!-- Stamp outline -->
+                <rect x="16" y="16" width="208" height="268" fill="none" stroke="#A89F91" stroke-dasharray="4 4" stroke-width="1.2"/>
+                <!-- Rural mailbox S/N illustration -->
+                <path d="M120 284 V178" stroke="#A89F91" stroke-width="8"/>
+                <rect x="74" y="128" width="92" height="54" rx="22" fill="#F2EDE4"/>
+                <rect x="148" y="138" width="18" height="34" fill="#C84B28"/>
+                <text x="112" y="162" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="22">S/N</text>
+                <!-- Header tag -->
+                <rect x="28" y="34" width="184" height="24" fill="#C84B28"/>
+                <text x="120" y="50" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="10">KM 42 // SEM NÚMERO</text>
+                <text x="120" y="96" text-anchor="middle" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="28">Dossiê 01</text>
+              </svg>
+            </div>
+
+            <!-- Tile 3: Carrossel Ilustrativo -->
+            <div class="ig-grid-tile">
+              <span class="ig-type-badge">❐ VISUAL</span>
+              <svg viewBox="0 0 240 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="300" fill="#F2EDE4"/>
+                <!-- Big Terracotta stamp circle -->
+                <circle cx="176" cy="64" r="34" fill="#C84B28"/>
+                <text x="176" y="68" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="11">ITEM 04</text>
+                <!-- Architectural floor button diagram -->
+                <rect x="44" y="54" width="96" height="190" fill="#2A2826" stroke="#141312" stroke-width="2"/>
+                <circle cx="92" cy="90" r="16" fill="#F2EDE4"/>
+                <text x="92" y="95" text-anchor="middle" fill="#141312" font-family="'Space Mono', monospace" font-weight="700" font-size="12">12</text>
+                <circle cx="92" cy="144" r="18" fill="#C84B28"/>
+                <text x="92" y="149" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="12">S/N</text>
+                <circle cx="92" cy="200" r="16" fill="#F2EDE4"/>
+                <text x="92" y="205" text-anchor="middle" fill="#141312" font-family="'Space Mono', monospace" font-weight="700" font-size="12">14</text>
+                <text x="24" y="276" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="15">CATÁLOGO DE AUSÊNCIAS</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Rationale -->
+        <div class="ig-rationale-card">
+          <div>
+            <span class="serrated-pill dark" style="margin-bottom:12px;">ARQUITETURA DO GRID</span>
+            <h3 style="font-size:24px; font-weight:800; line-height:1.15;">Equilíbrio de banca independente no feed 3×1</h3>
+          </div>
+
+          <div class="rationale-item">
+            <h4>Ritmo Claro — Escuro — Claro</h4>
+            <p>A coluna central concentra o Reel em Carvão Quente (#141312), criando um eixo vertical dramático entre os dois carrosséis em Papel Algodão (#F2EDE4).</p>
+          </div>
+
+          <div class="rationale-item">
+            <h4>Bio com código postal falso</h4>
+            <p>A bio evita jargões de marketing digital e adota a persona de um arquivo postal independente: direta, levemente irônica e memorável.</p>
+          </div>
+
+          <div class="rationale-item">
+            <h4>Destaques como carimbos de arquivo</h4>
+            <p>Ícones minimalistas e códigos curtos funcionam como pastas catalográficas (Edição 01, Manifesto, Cartas, Achados), mantendo 100% da paleta.</p>
+          </div>
+
+          <div style="border-top:1px dashed var(--taupe); padding-top:16px; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--graphite);">
+            <span>FORMATO DE POSTAGEM:</span>
+            <strong style="color:var(--terracotta);">3 PEÇAS / EDIÇÃO</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. VITRINE DAS 3 PEÇAS DA ED. 01 -->
+  <section id="ed01">
+    <div class="wrap">
+      <div class="sec-meta">
+        <span class="sec-index">04 // VITRINE COMPLETA — EDIÇÃO 01</span>
+        <span class="f-mono" style="font-size:11px; color:var(--graphite);">100% SVG INLINE + GRADIENTES CSS (ZERO URL EXTERNA)</span>
+      </div>
+
+      <h2 class="sec-title">As 3 Peças da <span class="serif-pop">Edição 01</span></h2>
+
+      <!-- ED. 01 Theme Banner -->
+      <div class="ed-banner">
+        <div class="ed-banner-num">01</div>
+        <div>
+          <h3>DOSSIÊ ENDEREÇO S/N: Onde moram as coisas que o CEP não alcança</h3>
+          <p>Uma investigação visual e levemente absurda sobre placas de rodovia marcadas com “S/N”, elevadores que pulam o 13º andar, discos promocionais não numerados e a liberdade silenciosa de existir fora do cadastro oficial.</p>
+        </div>
+        <span class="serrated-pill">TEMA INAUGURAL</span>
+      </div>
+
+      <!-- PEÇA 01: REEL 9:16 -->
+      <div class="piece-block">
+        <div class="piece-header">
+          <div class="piece-title">
+            <span class="serrated-pill dark">PEÇA 01 // REEL</span>
+            <span>Storyboard &amp; Telas (9:16)</span>
+          </div>
+          <span class="piece-spec">CAPA + FRAME CINEMA (&lt;feTurbulence&gt;) + LEGENDA + TELA FINAL</span>
+        </div>
+
+        <div class="reel-strip">
+          <!-- Reel 1: Capa -->
+          <div class="reel-frame-wrap">
+            <div class="reel-frame-label">
+              <span>01. CAPA DO REEL</span>
+              <span>00:00</span>
+            </div>
+            <div class="reel-9-16">
+              <svg viewBox="0 0 270 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="grain-reel-1">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="g"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0.08 0"/>
+                  </filter>
+                </defs>
+                <rect width="270" height="480" fill="#141312"/>
+                <!-- Perforated poster border -->
+                <rect x="14" y="14" width="242" height="452" fill="none" stroke="#A89F91" stroke-dasharray="5 4" stroke-width="1.2"/>
+                <text x="26" y="38" fill="#A89F91" font-family="'Space Mono', monospace" font-size="9">S/N // REEL ED.01</text>
+                <text x="244" y="38" text-anchor="end" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">00:28</text>
+
+                <!-- Central SVG Desert Road & S/N Milestone -->
+                <ellipse cx="135" cy="278" rx="95" ry="26" fill="#2A2826"/>
+                <path d="M98 286 L124 218 L146 218 L172 286 Z" fill="#2A2826" stroke="#A89F91" stroke-width="0.8"/>
+                <line x1="135" y1="222" x2="135" y2="286" stroke="#C84B28" stroke-width="2" stroke-dasharray="6 5"/>
+                <!-- Road post -->
+                <rect x="131" y="168" width="8" height="104" fill="#A89F91"/>
+                <rect x="83" y="132" width="104" height="48" fill="#F2EDE4" stroke="#141312" stroke-width="2"/>
+                <text x="135" y="164" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="28">S/N</text>
+
+                <!-- Headline overlay -->
+                <text x="26" y="88" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="28">Onde fica o</text>
+                <text x="26" y="120" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="34">lugar nenhum?</text>
+
+                <!-- Tilted Stamp -->
+                <g transform="translate(178, 345) rotate(-8)">
+                  <rect x="-56" y="-20" width="112" height="40" fill="#C84B28"/>
+                  <text x="0" y="5" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="11">▶ DAR PLAY</text>
+                </g>
+
+                <text x="26" y="446" fill="#A89F91" font-family="'Space Mono', monospace" font-size="8.5">ARQUIVO DE COISAS NÃO CATALOGADAS</text>
+                <rect width="270" height="480" filter="url(#grain-reel-1)" pointer-events="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Reel 2: Frame Cinematográfico -->
+          <div class="reel-frame-wrap">
+            <div class="reel-frame-label">
+              <span>02. FRAME CINEMATOGRÁFICO</span>
+              <span>00:07</span>
+            </div>
+            <div class="reel-9-16">
+              <svg viewBox="0 0 270 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2A2826"/>
+                    <stop offset="55%" stop-color="#141312"/>
+                    <stop offset="100%" stop-color="#2A2826"/>
+                  </linearGradient>
+                  <filter id="film-grain">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" stitchTiles="stitch"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.95 0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0.11 0"/>
+                  </filter>
+                </defs>
+                <rect width="270" height="480" fill="url(#sky-warm)"/>
+                <!-- Letterbox framing -->
+                <rect x="0" y="0" width="270" height="52" fill="#141312"/>
+                <rect x="0" y="428" width="270" height="52" fill="#141312"/>
+                <!-- Brutalist corridor + elevator panel closeup -->
+                <polygon points="0,52 70,110 70,370 0,428" fill="#2A2826" opacity="0.65"/>
+                <polygon points="270,52 200,110 200,370 270,428" fill="#2A2826" opacity="0.4"/>
+                <!-- Metallic Brushed Panel (Paper/Taupe tones) -->
+                <rect x="78" y="106" width="114" height="266" fill="#F2EDE4" stroke="#A89F91" stroke-width="3"/>
+                <rect x="86" y="114" width="98" height="250" fill="none" stroke="#A89F91" stroke-width="1"/>
+                <!-- Elevator buttons -->
+                <circle cx="135" cy="154" r="22" fill="#2A2826"/>
+                <text x="135" y="160" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="14">12</text>
+
+                <!-- Glowing Terracotta S/N button -->
+                <circle cx="135" cy="236" r="26" fill="#C84B28"/>
+                <circle cx="135" cy="236" r="31" stroke="#C84B28" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+                <text x="135" y="242" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="16">S/N</text>
+
+                <circle cx="135" cy="318" r="22" fill="#2A2826"/>
+                <text x="135" y="324" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="14">14</text>
+
+                <!-- 35mm sprocket marks & REC -->
+                <circle cx="24" cy="26" r="4" fill="#C84B28"/>
+                <text x="34" y="30" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="9">REC // 24FPS • PELÍCULA</text>
+                <text x="135" y="458" text-anchor="middle" fill="#A89F91" font-family="'Space Mono', monospace" font-size="8.5">CENA 02: O ANDAR QUE FOI PULADO</text>
+                <rect width="270" height="480" filter="url(#film-grain)" pointer-events="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Reel 3: Legenda Estilizada -->
+          <div class="reel-frame-wrap">
+            <div class="reel-frame-label">
+              <span>03. LEGENDA ESTILIZADA</span>
+              <span>00:15</span>
+            </div>
+            <div class="reel-9-16">
+              <svg viewBox="0 0 270 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="270" height="480" fill="#2A2826"/>
+                <!-- Subtle grid -->
+                <g stroke="#A89F91" stroke-opacity="0.2" stroke-width="0.8">
+                  <line x1="0" y1="160" x2="270" y2="160"/>
+                  <line x1="0" y1="320" x2="270" y2="320"/>
+                  <line x1="135" y1="0" x2="135" y2="480"/>
+                </g>
+
+                <!-- Envelope illustration fading behind -->
+                <g transform="translate(30, 86)">
+                  <rect x="0" y="0" width="210" height="136" fill="#141312" stroke="#A89F91" stroke-width="1.2"/>
+                  <path d="M0 0 L105 74 L210 0" stroke="#A89F91" stroke-width="1.2" fill="none"/>
+                  <rect x="148" y="14" width="44" height="52" fill="#C84B28" stroke="#F2EDE4" stroke-dasharray="2 2" stroke-width="1"/>
+                  <text x="170" y="44" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="13">S/N</text>
+                </g>
+
+                <!-- Stylized Serrated Caption Stickers -->
+                <g transform="translate(135, 310) rotate(-2)">
+                  <rect x="-116" y="-24" width="232" height="42" fill="#F2EDE4"/>
+                  <text x="0" y="3" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="17">“Se o mapa não acha,</text>
+                </g>
+                <g transform="translate(135, 358) rotate(1.5)">
+                  <rect x="-112" y="-21" width="224" height="42" fill="#C84B28"/>
+                  <text x="0" y="7" text-anchor="middle" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="25">a casa ganha paz.”</text>
+                </g>
+
+                <text x="135" y="440" text-anchor="middle" fill="#A89F91" font-family="'Space Mono', monospace" font-size="8.5">NARRAÇÃO SECA + CARIMBO SONORO</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Reel 4: Tela Final -->
+          <div class="reel-frame-wrap">
+            <div class="reel-frame-label">
+              <span>04. TELA FINAL (OUTRO)</span>
+              <span>00:28</span>
+            </div>
+            <div class="reel-9-16">
+              <svg viewBox="0 0 270 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="270" height="480" fill="#F2EDE4"/>
+                <!-- Terracotta corner band -->
+                <rect x="0" y="0" width="270" height="120" fill="#C84B28"/>
+                <text x="22" y="46" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="10" font-weight="700">FIM DA REMESSA // 01</text>
+                <text x="22" y="88" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="38">Sem Número</text>
+
+                <!-- Perforated End Stamp -->
+                <rect x="35" y="156" width="200" height="176" fill="#141312"/>
+                <rect x="43" y="164" width="184" height="160" fill="none" stroke="#A89F91" stroke-dasharray="3 3" stroke-width="1"/>
+                <text x="135" y="248" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="68">S/N</text>
+                <line x1="72" y1="266" x2="198" y2="188" stroke="#C84B28" stroke-width="4"/>
+                <text x="135" y="302" text-anchor="middle" fill="#A89F91" font-family="'Space Mono', monospace" font-size="9" letter-spacing="1.5">@SEMNUMERO.ED</text>
+
+                <text x="135" y="384" text-anchor="middle" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="16">LEIA A NOTA DE RODAPÉ</text>
+                <text x="135" y="408" text-anchor="middle" fill="#2A2826" font-family="'Space Mono', monospace" font-size="10">NA LEGENDA ABAIXO ↓</text>
+                <text x="135" y="454" text-anchor="middle" fill="#A89F91" font-family="'Space Mono', monospace" font-size="8.5">PROX. EDIÇÃO: EM ALGUM LUGAR</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEÇA 02: CARROSSEL ILUSTRATIVO 4:5 (SLIDE 01 + SLIDE 04) -->
+      <div class="piece-block">
+        <div class="piece-header">
+          <div class="piece-title">
+            <span class="serrated-pill">PEÇA 02 // CARROSSEL ILUSTRATIVO</span>
+            <span>Formato 4:5 (Capa + Ficha Visual)</span>
+          </div>
+          <span class="piece-spec">SLIDE 01 CAPA GRÁFICA + SLIDE 04 DETALHE / FICHA VISUAL</span>
+        </div>
+
+        <div class="carousel-2col">
+          <!-- Slide 01 Capa -->
+          <div class="slide-wrap">
+            <div class="slide-caption">
+              <span>SLIDE 01 // CAPA ILUSTRATIVA</span>
+              <span>4:5 • 1080×1350</span>
+            </div>
+            <div class="slide-4-5 light-bg">
+              <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="500" fill="#F2EDE4"/>
+                <!-- Outer editorial rules -->
+                <rect x="18" y="18" width="364" height="464" fill="none" stroke="#A89F91" stroke-width="1"/>
+                <line x1="18" y1="54" x2="382" y2="54" stroke="#A89F91" stroke-width="1"/>
+                <text x="30" y="40" fill="#141312" font-family="'Space Mono', monospace" font-size="10" font-weight="700">S/N // CATÁLOGO ILUSTRADO</text>
+                <text x="370" y="40" text-anchor="end" fill="#C84B28" font-family="'Space Mono', monospace" font-size="10" font-weight="700">01 / 06</text>
+
+                <!-- Huge scale contrast headline -->
+                <text x="30" y="114" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5">Objetos</text>
+                <text x="30" y="156" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="48">sem endereço</text>
+
+                <!-- Surreal Central Postal House Diagram -->
+                <g transform="translate(56, 178)">
+                  <!-- Dotted construction axis -->
+                  <line x1="144" y1="0" x2="144" y2="236" stroke="#A89F91" stroke-dasharray="3 3" stroke-width="1"/>
+                  <line x1="0" y1="118" x2="288" y2="118" stroke="#A89F91" stroke-dasharray="3 3" stroke-width="1"/>
+
+                  <!-- Floating house inside stamp -->
+                  <rect x="52" y="28" width="184" height="178" fill="#141312"/>
+                  <rect x="58" y="34" width="172" height="166" fill="none" stroke="#A89F91" stroke-dasharray="4 3" stroke-width="1"/>
+                  <!-- House silhouette -->
+                  <polygon points="144,58 206,106 206,178 82,178 82,106" fill="#F2EDE4"/>
+                  <!-- Door missing number -->
+                  <rect x="128" y="128" width="32" height="50" fill="#2A2826"/>
+                  <!-- Terracotta plaque "S/N" -->
+                  <rect x="114" y="100" width="60" height="20" fill="#C84B28"/>
+                  <text x="144" y="114" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="11">Nº S/N</text>
+
+                  <!-- Callout annotations -->
+                  <circle cx="52" cy="28" r="4" fill="#C84B28"/>
+                  <text x="0" y="20" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">FIG. 1 — LOTE 00</text>
+                  <text x="206" y="222" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">ESCALA: INCERTA</text>
+                </g>
+
+                <!-- Bottom serrated bar -->
+                <rect x="18" y="438" width="364" height="44" fill="#141312"/>
+                <text x="32" y="465" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="10">ARRASTE PARA INSPEÇÃO VISUAL →</text>
+                <circle cx="358" cy="460" r="9" fill="#C84B28"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Slide 04 Detalhe / Ficha Visual -->
+          <div class="slide-wrap">
+            <div class="slide-caption">
+              <span>SLIDE 04 // DETALHE &amp; FICHA VISUAL</span>
+              <span>4:5 • 1080×1350</span>
+            </div>
+            <div class="slide-4-5 light-bg">
+              <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="500" fill="#F2EDE4"/>
+                <!-- Specimen sheet grid -->
+                <rect x="18" y="18" width="364" height="464" fill="none" stroke="#141312" stroke-width="1.5"/>
+                <rect x="18" y="18" width="364" height="42" fill="#141312"/>
+                <text x="30" y="44" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="11" font-weight="700">FICHA VISUAL // ANOMALIAS S/N</text>
+                <text x="370" y="44" text-anchor="end" fill="#C84B28" font-family="'Space Mono', monospace" font-size="11" font-weight="700">04 / 06</text>
+
+                <!-- 2x2 Specimen Grid lines -->
+                <line x1="200" y1="60" x2="200" y2="412" stroke="#A89F91" stroke-width="1"/>
+                <line x1="18" y1="236" x2="382" y2="236" stroke="#A89F91" stroke-width="1"/>
+                <line x1="18" y1="412" x2="382" y2="412" stroke="#141312" stroke-width="1.2"/>
+
+                <!-- Item A -->
+                <g transform="translate(30, 74)">
+                  <text x="0" y="12" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">ITEM A. // KM 42</text>
+                  <rect x="34" y="34" width="88" height="48" fill="#2A2826"/>
+                  <rect x="40" y="40" width="76" height="36" fill="none" stroke="#F2EDE4" stroke-width="1"/>
+                  <text x="78" y="64" text-anchor="middle" fill="#F2EDE4" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="18">S/N</text>
+                  <text x="0" y="114" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="700" font-size="13">Placa de Estrada</text>
+                  <text x="0" y="132" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">Chapa esmaltada, ferrugem</text>
+                  <text x="0" y="144" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">em porta de sítio sem CEP.</text>
+                </g>
+
+                <!-- Item B -->
+                <g transform="translate(214, 74)">
+                  <text x="0" y="12" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">ITEM B. // ELEVADOR</text>
+                  <circle cx="78" cy="58" r="26" fill="#141312"/>
+                  <circle cx="78" cy="58" r="20" stroke="#C84B28" stroke-dasharray="2 2" stroke-width="1.5" fill="none"/>
+                  <text x="78" y="63" text-anchor="middle" fill="#F2EDE4" font-family="'Instrument Serif', serif" font-style="italic" font-size="20">13?</text>
+                  <text x="0" y="114" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="700" font-size="13">Botão Fantasma</text>
+                  <text x="0" y="132" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">Salto direto do 12 ao 14</text>
+                  <text x="0" y="144" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">por superstição de prédio.</text>
+                </g>
+
+                <!-- Item C -->
+                <g transform="translate(30, 250)">
+                  <text x="0" y="12" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">ITEM C. // VINIL 1978</text>
+                  <circle cx="78" cy="60" r="30" fill="#141312"/>
+                  <circle cx="78" cy="60" r="12" fill="#C84B28"/>
+                  <circle cx="78" cy="60" r="3" fill="#F2EDE4"/>
+                  <text x="0" y="116" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="700" font-size="13">Disco Promo S/N</text>
+                  <text x="0" y="134" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">Tiragem fora de catálogo,</text>
+                  <text x="0" y="146" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">carimbado "PROIBIDA VENDA".</text>
+                </g>
+
+                <!-- Item D -->
+                <g transform="translate(214, 250)">
+                  <text x="0" y="12" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">ITEM D. // ENVELOPE</text>
+                  <rect x="34" y="34" width="88" height="52" fill="#F2EDE4" stroke="#141312" stroke-width="1.5"/>
+                  <path d="M34 34 L78 62 L122 34" stroke="#141312" stroke-width="1.2" fill="none"/>
+                  <rect x="92" y="42" width="22" height="14" fill="#C84B28"/>
+                  <text x="0" y="116" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="700" font-size="13">Carta Devolvida</text>
+                  <text x="0" y="134" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">Destinatário desconhecido,</text>
+                  <text x="0" y="146" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.5">remetente também S/N.</text>
+                </g>
+
+                <!-- Bottom Index -->
+                <text x="30" y="438" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="14">NOTA DE INSPEÇÃO:</text>
+                <text x="30" y="456" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.8">Todo objeto sem número carrega uma história</text>
+                <text x="30" y="469" fill="#2A2826" font-family="'Space Mono', monospace" font-size="8.8">melhor do que o próprio recibo oficial.</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEÇA 03: CARROSSEL ARTIGO 4:5 (SLIDE 01 + SLIDE 02 + SLIDE 04 DARK) -->
+      <div class="piece-block" style="margin-bottom:0;">
+        <div class="piece-header">
+          <div class="piece-title">
+            <span class="serrated-pill dark">PEÇA 03 // CARROSSEL ARTIGO</span>
+            <span>Ensaio Editorial (4:5)</span>
+          </div>
+          <span class="piece-spec">SLIDE 01 CAPA (#F2EDE4) + SLIDE 02 LEITURA LIMPA (#F2EDE4) + SLIDE 04 QUEBRA DARK (#141312)</span>
+        </div>
+
+        <div class="carousel-3col">
+          <!-- Slide 01: Capa de Revista em #F2EDE4 -->
+          <div class="slide-wrap">
+            <div class="slide-caption">
+              <span>SLIDE 01 // CAPA DE REVISTA</span>
+              <span>#F2EDE4</span>
+            </div>
+            <div class="slide-4-5 light-bg">
+              <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="500" fill="#F2EDE4"/>
+                <!-- Masthead -->
+                <text x="28" y="54" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="34" letter-spacing="-1">S/N</text>
+                <text x="98" y="52" fill="#2A2826" font-family="'Instrument Serif', serif" font-style="italic" font-size="24">Sem Número</text>
+                <text x="372" y="50" text-anchor="end" fill="#A89F91" font-family="'Space Mono', monospace" font-size="10">REVISTA #01</text>
+                <line x1="28" y1="68" x2="372" y2="68" stroke="#141312" stroke-width="1.5"/>
+
+                <!-- Serrated issue tag -->
+                <rect x="28" y="88" width="136" height="24" fill="#C84B28"/>
+                <text x="96" y="104" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-weight="700" font-size="10">ENSAIO DE CAPA</text>
+
+                <!-- Cover Headline -->
+                <text x="28" y="166" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5">O elogio do</text>
+                <text x="28" y="216" fill="#C84B28" font-family="'Instrument Serif', serif" font-style="italic" font-size="56">endereço</text>
+                <text x="28" y="266" fill="#141312" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5">que não existe.</text>
+
+                <!-- Magazine Cover Graphic Block -->
+                <rect x="28" y="294" width="344" height="132" fill="#141312"/>
+                <circle cx="322" cy="342" r="28" stroke="#C84B28" stroke-width="1.5" fill="none"/>
+                <text x="322" y="346" text-anchor="middle" fill="#C84B28" font-family="'Space Mono', monospace" font-size="9" font-weight="700">SEM CEP</text>
+                <text x="48" y="338" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="10">POR QUE AINDA TEMOS MEDO DO</text>
+                <text x="48" y="356" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="10">QUE NÃO PODE SER NUMERADO?</text>
+                <line x1="48" y1="378" x2="260" y2="378" stroke="#A89F91" stroke-dasharray="3 3" stroke-width="1"/>
+                <text x="48" y="402" fill="#A89F91" font-family="'Space Mono', monospace" font-size="9">TEMPO DE LEITURA: 90 SEGUNDOS</text>
+
+                <!-- Footer -->
+                <line x1="28" y1="452" x2="372" y2="452" stroke="#A89F91" stroke-width="1"/>
+                <text x="28" y="472" fill="#2A2826" font-family="'Space Mono', monospace" font-size="9">@SEMNUMERO.ED</text>
+                <text x="372" y="472" text-anchor="end" fill="#141312" font-family="'Space Mono', monospace" font-size="9" font-weight="700">01 / 05 →</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Slide 02: Leitura Limpa em #F2EDE4 -->
+          <div class="slide-wrap">
+            <div class="slide-caption">
+              <span>SLIDE 02 // LEITURA LIMPA</span>
+              <span>#F2EDE4</span>
+            </div>
+            <div class="slide-4-5 light-bg">
+              <div style="padding:26px 28px; height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--taupe); border-bottom:1px solid var(--taupe); padding-bottom:10px; margin-bottom:24px;">
+                    <span>S/N • ENSAIO 01</span>
+                    <span style="color:var(--terracotta); font-weight:700;">02 / 05</span>
+                  </div>
+
+                  <div style="font-family:var(--font-mono); font-size:10px; color:var(--terracotta); letter-spacing:0.06em; margin-bottom:10px;">
+                    PARÁGRAFO 01 — O MAPA E O TERRENO
+                  </div>
+
+                  <h4 style="font-family:var(--font-display); font-size:21px; font-weight:800; line-height:1.15; margin-bottom:16px; color:var(--charcoal);">
+                    A obsessão moderna em numerar até a sombra.
+                  </h4>
+
+                  <p style="font-size:13.5px; line-height:1.62; color:var(--graphite); margin-bottom:14px;">
+                    Vivemos em cidades que precisam saber exatamente em qual metro quadrado você está esperando uma encomenda. Tudo recebe um código de rastreio, um CEP de oito dígitos, uma coordenada.
+                  </p>
+
+                  <p style="font-size:13.5px; line-height:1.62; color:var(--graphite);">
+                    Mas basta atravessar trinta quilômetros de estrada vicinal para reencontrar a placa mais poética do idioma administrativo brasileiro: dois letras separadas por uma barra — <strong style="color:var(--charcoal);">S/N</strong>.
+                  </p>
+                </div>
+
+                <div style="border-top:1px dashed var(--taupe); padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-family:var(--font-serif); font-style:italic; font-size:17px; color:var(--charcoal);">Nota de margem: “Sem Número” não é ausência, é fresta.</span>
+                  <span style="font-family:var(--font-mono); font-size:10px; color:var(--terracotta); font-weight:700;">→</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 04: Quebra Dark em #141312 com frase de impacto e detalhe #C84B28 -->
+          <div class="slide-wrap">
+            <div class="slide-caption">
+              <span>SLIDE 04 // QUEBRA DARK</span>
+              <span>#141312 + #C84B28</span>
+            </div>
+            <div class="slide-4-5 dark-bg">
+              <div style="padding:26px 28px; height:100%; display:flex; flex-direction:column; justify-content:space-between; position:relative;">
+                <!-- Perforated Top Accent -->
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="serrated-pill" style="font-size:9.5px; padding:4px 10px;">QUEBRA DE RITMO // 04</span>
+                  <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="21" r="19" stroke="#C84B28" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+                    <text x="21" y="24" text-anchor="middle" fill="#F2EDE4" font-family="'Space Mono', monospace" font-size="9" font-weight="700">S/N</text>
+                  </svg>
+                </div>
+
+                <!-- Impact Quote -->
+                <div style="padding:12px 0;">
+                  <div style="width:42px; height:3px; background:var(--terracotta); margin-bottom:18px;"></div>
+                  <p style="font-family:var(--font-display); font-weight:800; font-size:25px; line-height:1.14; color:var(--paper); letter-spacing:-0.02em;">
+                    “Quem tem número pode ser cobrado.
+                    <span style="font-family:var(--font-serif); font-style:italic; font-weight:400; font-size:1.18em; color:var(--terracotta);">Quem é S/N</span>
+                    só pode ser encontrado por acaso.”
+                  </p>
+                </div>
+
+                <!-- Dark Footer -->
+                <div style="border-top:1px dashed rgba(168,159,145,0.45); padding-top:14px; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:9.5px; color:var(--taupe);">
+                  <span>S/N // ENSAIO INAUGURAL</span>
+                  <span style="color:var(--terracotta); font-weight:700;">@SEMNUMERO.ED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. MINI-GUIA DE DIREÇÃO PARA VÍDEOS (GOOGLE FLOW + CAPCUT) -->
+  <section id="video-guia">
+    <div class="wrap">
+      <div class="sec-meta">
+        <span class="sec-index">05 // DIREÇÃO DE VÍDEO · GOOGLE FLOW + CAPCUT</span>
+        <span class="f-mono" style="font-size:11px; color:var(--graphite);">PROMPT TRAVADO NA PALETA + REGRAS DE ENQUADRAMENTO</span>
+      </div>
+
+      <h2 class="sec-title">Mini-Guia de Vídeo <span class="serif-pop">Cult 9:16</span></h2>
+      <p class="sec-lead" style="margin-bottom:32px;">
+        Para manter a coerência estética dos Reels gerados no Google Flow e finalizados no CapCut, cada cena deve parecer um objeto impresso que ganhou vida — zero estética de banco de imagem ou neon digital.
+      </p>
+
+      <div class="guide-grid">
+        <!-- Locked Palette Prompt Block -->
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="f-mono" style="font-size:11px; color:var(--taupe);">GOOGLE FLOW // PROMPT MESTRE TRAVADO</span>
+            <button id="copyPromptBtn" class="copy-prompt-btn" onclick="copyPrompt()">COPIAR PROMPT</button>
+          </div>
+          <pre id="flowPromptText" class="prompt-code">Vertical 9:16 editorial experimental short film scene, cult magazine aesthetic (MSCHF / It's Nice That mood). <span class="hl">Strict color palette lock: warm cotton paper #F2EDE4, deep warm charcoal #141312, graphite #2A2826, muted taupe #A89F91, and a single subtle accent of terracotta #C84B28 (max 10%). No pure white, no pure black, no neon colors.</span>
+
+Subject: static medium-close shot of a weathered rural mailbox marked "S/N" standing alone by a dusty minimalist roadside, soft overcast daylight, subtle tactile 35mm film grain, crisp shadows. Slow subtle camera push-in, deadpan framing, symmetrical composition, analog editorial photography look, matte paper texture.</pre>
+        </div>
+
+        <!-- Framing & CapCut Rules -->
+        <div class="rules-stack">
+          <div class="rule-card">
+            <div class="rule-card-num">REGRA 01 // ENQUADRAMENTO</div>
+            <h4>Simetria Deadpan &amp; Macro</h4>
+            <p>Câmera estática ou em trilho micro-lento. Centralize o objeto absurdo (botão 13, caixa postal S/N) deixando 35% de respiro superior para o selo do título.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-num">REGRA 02 // RITMO CAPCUT</div>
+            <h4>Cortes Secos (0.9s – 1.4s)</h4>
+            <p>Nada de transições suaves ou zoom elástico. Alterne takes de 1 segundo entre plano aberto e macro de detalhe com som de carimbo seco na troca.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-num">REGRA 03 // LEGENDAS</div>
+            <h4>Etiqueta Papel + Terracota</h4>
+            <p>Aplique legendas em blocos retangulares #F2EDE4 com texto #141312 (Bricolage 800) e destaque palavras-chave em Instrument Serif Itálico sobre caixa #C84B28.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-num">REGRA 04 // TEXTURA &amp; COR</div>
+            <h4>Grão 12% + Zero LUT Frio</h4>
+            <p>Reduza saturação geral em -15, eleve o ponto de preto para carvão quente (#141312) e adicione overlay de grão analógico constante sobre todo o clipe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="serrated-pill">S/N • SEM NÚMERO</span>
+        <span class="f-mono" style="font-size:11px; color:var(--taupe);">PROPOSTA 07 // EDITORIAL EXPERIMENTAL &amp; CULT CONTEMPORÂNEO</span>
+      </div>
+      <div class="f-mono" style="font-size:11px; color:var(--taupe);">
+        PALETA: #F2EDE4 · #141312 · #2A2826 · #A89F91 · #C84B28
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1800);
+    }
+
+    function copyHex(hex, cardEl) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+      }
+      const hint = cardEl.querySelector('.swatch-copy-hint');
+      if (hint) {
+        const old = hint.textContent;
+        hint.textContent = 'COPIADO!';
+        setTimeout(() => { hint.textContent = old; }, 1400);
+      }
+      showToast('HEX copiado: ' + hex);
+    }
+
+    const presets = [
+      {
+        main: 'A beleza das coisas sem CEP.',
+        sub: '“Se não há número na porta, o carteiro precisa improvisar.” — Ed. 01'
+      },
+      {
+        main: 'ENDEREÇO S/N // REMESSA 07',
+        sub: 'Arquivo de ficção, cultura e anomalias cotidianas — @semnumero.ed'
+      },
+      {
+        main: 'Proibido numerar o acaso.',
+        sub: 'Manual de sobrevivência para ideias que recusam prateleira.'
+      }
+    ];
+
+    function setSpecimenPreset(idx, btn) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('specimenMain').value = presets[idx].main;
+      document.getElementById('specimenSub').textContent = presets[idx].sub;
+    }
+
+    function copyPrompt() {
+      const txt = document.getElementById('flowPromptText').innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const btn = document.getElementById('copyPromptBtn');
+      btn.textContent = 'COPIADO!';
+      setTimeout(() => { btn.textContent = 'COPIAR PROMPT'; }, 1600);
+      showToast('Prompt do Google Flow copiado!');
+    }
+  </script>
+</body>
+</html>

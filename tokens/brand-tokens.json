@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "S/N",
+    "fullName": "S/N (Sem Número)",
+    "handle": "@semnumero.ed",
+    "concept": "Correio clandestino de ideias sem número de porta — portfólio visual, ficção, cultura, comportamento e ensaios sobre qualquer assunto interessante.",
+    "direction": "Proposta 07 — Editorial Experimental / Cult Contemporâneo (Selo Postal Endereço S/N)",
+    "voice": "Criativo-inteligente: ironia leve + reflexão real, sem pose acadêmica e sem clichê de internet."
+  },
+  "palette": {
+    "rule": "60-30-10",
+    "forbidden": ["#FFFFFF", "#000000", "neon", "oversaturated-rgb"],
+    "colors": {
+      "paper": {
+        "name": "Papel Algodão",
+        "hex": "#F2EDE4",
+        "ratio": "60%",
+        "role": "Base clara dominante, capas e corpo do Carrossel Artigo, selos, molduras e texto sobre carvão."
+      },
+      "charcoal": {
+        "name": "Carvão Quente",
+        "hex": "#141312",
+        "ratio": "60% (dark) / 20% (mix)",
+        "role": "Base escura de película, quebras dark do Artigo, molduras de selo postal e gradientes de leitura."
+      },
+      "graphite": {
+        "name": "Grafite",
+        "hex": "#2A2826",
+        "ratio": "10%–30%",
+        "role": "Corpo de texto longo nos artigos e planos secundários."
+      },
+      "taupe": {
+        "name": "Areia / Taupe",
+        "hex": "#A89F91",
+        "ratio": "estrutura",
+        "role": "Fios 1px, picotes de selo, paginação, metadados e grades sutis."
+      },
+      "terracotta": {
+        "name": "Terracota Editorial",
+        "hex": "#C84B28",
+        "ratio": "<= 10%",
+        "role": "Única cor-assinatura: carimbos postais, etiquetas serrilhadas, barra diagonal do monograma e itálicos de impacto."
+      }
+    }
+  },
+  "typography": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap",
+    "families": {
+      "display": {
+        "name": "Bricolage Grotesque",
+        "weights": [400, 500, 600, 700, 800],
+        "usage": "Manchetes de choque (800), títulos de capa, corpo de texto limpo (400-500) e legendas."
+      },
+      "serif": {
+        "name": "Instrument Serif",
+        "styles": ["normal", "italic"],
+        "usage": "Sempre em itálico para 1–2 palavras-chave de ironia/ênfase no meio da manchete e na assinatura 'Sem Número'."
+      },
+      "mono": {
+        "name": "Space Mono",
+        "weights": [400, 700],
+        "usage": "Carimbos postais, etiquetas serrilhadas, paginação (01/07), códigos de edição (ED. XX) e metadados."
+      }
+    }
+  },
+  "formats": {
+    "instagramGridRule": "3 colunas por edição: [Col 1: Reel 9:16] | [Col 2: Carrossel Ilustrativo 4:5] | [Col 3: Carrossel Artigo 4:5]",
+    "reel": {
+      "width": 1080,
+      "height": 1920,
+      "aspectRatio": "9:16",
+      "durationTargetSec": "15-25",
+      "safeZone": { "top": 220, "bottom": 340, "sides": 72 },
+      "motion": {
+        "introMicroStampSec": 0.9,
+        "outroPostalBumperSec": 2.2
+      }
+    },
+    "illustrativeCarousel": {
+      "width": 1080,
+      "height": 1350,
+      "aspectRatio": "4:5",
+      "slidesCount": "5-7",
+      "marginPx": 64,
+      "modes": ["full-bleed-postmark", "perforated-stamp-frame"]
+    },
+    "articleCarousel": {
+      "width": 1080,
+      "height": 1350,
+      "aspectRatio": "4:5",
+      "slidesCount": "6-8",
+      "marginPx": 80,
+      "maxWordsPerSlide": 55,
+      "darkBreakSlide": 4
+    }
+  },
+  "motifs": [
+    "selo-postal-picotado",
+    "carimbo-ondulado-endereco-sn",
+    "etiqueta-serrilhada-terracota",
+    "choque-de-escala-tipografico"
+  ]
+}

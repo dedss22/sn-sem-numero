@@ -1,0 +1,24 @@
+/* ==========================================================================
+   S/N (Sem Número) — Brand Tokens Oficiais (Direção 07: Cult Experimental)
+   Regra 60-30-10 | ZERO #FFFFFF | ZERO #000000 | ZERO NEON
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Cores Travadas */
+  --sn-paper: #F2EDE4;
+  --sn-charcoal: #141312;
+  --sn-graphite: #2A2826;
+  --sn-taupe: #A89F91;
+  --sn-terracotta: #C84B28;
+
+  /* Tipografia */
+  --sn-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sn-font-serif: 'Instrument Serif', Georgia, serif;
+  --sn-font-mono: 'Space Mono', monospace;
+
+  /* Bordas & Ritmo */
+  --sn-border-hairline: 1px solid rgba(168, 159, 145, 0.45);
+  --sn-border-ink: 1px solid #141312;
+}
