@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kit de Perfil do Instagram da S/N (Sem Número): 3 avatares 1080x1080 calibrados para corte circular, capas de destaques e bio oficial pronta para copiar." />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="S/N (Sem Número) — Perfil Perfeito do Instagram &amp; Corte Circular" />
+  <meta property="og:description" content="Kit de Perfil do Instagram da S/N (Sem Número): 3 avatares 1080x1080 calibrados para corte circular, capas de destaques e bio oficial pronta para copiar." />
+  <meta property="og:url" content="https://dedss22.github.io/sn-sem-numero/brandboard/perfil-instagram.html" />
+  <meta property="og:image" content="https://dedss22.github.io/sn-sem-numero/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#141312" />
   <title>S/N (Sem Número) — Perfil Perfeito do Instagram &amp; Corte Circular</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +32,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       background: var(--paper);
       color: var(--charcoal);
@@ -38,7 +54,8 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+    .wrap { max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 32px; }
+    main, section { width: 100%; max-width: 100%; overflow-x: hidden; }
 
     .topbar {
       position: sticky;
@@ -398,12 +415,15 @@
       text-transform: uppercase;
     }
 
+    .profile-grid > *, .copy-stack > *, .sec-head > * { min-width: 0; max-width: 100%; }
+
     .copy-value {
       background: var(--paper);
       border: 1px solid var(--taupe);
       padding: 12px 14px;
       font-size: 14px;
       white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .highlights-grid {
@@ -470,7 +490,29 @@
 
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
-      .avatars-grid, .highlights-grid, .sizes-row { grid-template-columns: 1fr; }
+      .avatars-grid, .highlights-grid, .sizes-row, .profile-grid { grid-template-columns: minmax(0, 1fr); }
+      .av-card, .hl-card, .size-box, .phone-ig, .crop-lab { min-width: 0; max-width: 100%; }
+      .ig-hl-row { overflow-x: auto; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+      .phone-ig { padding: 16px; }
+    }
+
+    /* --- Ajustes mobile e acessibilidade (compartilhado) --- */
+    .topbar-inner { height: auto; min-height: 64px; padding-top: 8px; padding-bottom: 8px; }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; gap: 6px 16px; }
+      .topbar .nav, .topbar .nav-links {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .topbar .nav::-webkit-scrollbar, .topbar .nav-links::-webkit-scrollbar { display: none; }
+      .topbar .nav a, .topbar .nav-links a { white-space: nowrap; flex: 0 0 auto; }
+      .topbar .palette-badge { display: none; }
+    }
+    :focus-visible { outline: 2px solid #C84B28; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -485,9 +527,11 @@
         <span class="brand-sub">// PERFIL DO INSTAGRAM</span>
       </a>
       <nav class="nav">
-        <a href="#avatares">01. Corte Circular (3 PNGs)</a>
-        <a href="#copy">02. User, Nome &amp; Bio</a>
+        <a href="#avatares">01. Corte Circular</a>
+        <a href="#copy">02. User &amp; Bio</a>
         <a href="#destaques">03. Destaques</a>
+        <a href="logomarcas-e-aplicacoes.html">13 Logos SVG</a>
+        <a href="motion-e-imagens.html">Vinhetas</a>
         <a href="../index.html">Central →</a>
       </nav>
     </div>
@@ -520,7 +564,7 @@
         </div>
 
         <div class="avatars-grid">
-          <article class="av-card selected" data-src="../assets/instagram/avatar-01-carvao-1080x1080.png">
+          <article class="av-card" data-src="../assets/instagram/avatar-01-carvao-1080x1080.png">
             <div class="av-stage">
               <div class="av-square-preview">
                 <img src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="Avatar 01 Carvão" />
@@ -528,13 +572,13 @@
               </div>
             </div>
             <div>
-              <strong>01 · Carvão Clássico (Recomendado)</strong>
-              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Monograma grande em #F2EDE4 sobre #141312. Leitura imediata em qualquer tamanho.</p>
+              <strong>01 · Carvão Clássico (Alternativa Cinema)</strong>
+              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Monograma grande em #F2EDE4 sobre #141312. Ótima segunda opção mais fechada.</p>
             </div>
             <a class="btn" href="../assets/instagram/avatar-01-carvao-1080x1080.png" download>Baixar PNG (1080×1080)</a>
           </article>
 
-          <article class="av-card" data-src="../assets/instagram/avatar-02-papel-1080x1080.png">
+          <article class="av-card selected" data-src="../assets/instagram/avatar-02-papel-1080x1080.png">
             <div class="av-stage">
               <div class="av-square-preview">
                 <img src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="Avatar 02 Papel" />
@@ -542,8 +586,8 @@
               </div>
             </div>
             <div>
-              <strong>02 · Papel Algodão (Contraste Dark Mode)</strong>
-              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Fundo #F2EDE4 que salta aos olhos no feed escuro do Instagram.</p>
+              <strong>02 · Papel Algodão (Recomendado)</strong>
+              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Fundo #F2EDE4 que salta aos olhos no Dark Mode e no canto dos Reels em 32px.</p>
             </div>
             <a class="btn" href="../assets/instagram/avatar-02-papel-1080x1080.png" download>Baixar PNG (1080×1080)</a>
           </article>
@@ -557,7 +601,7 @@
             </div>
             <div>
               <strong>03 · Carimbo Postal Endereço S/N</strong>
-              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Selo circular completo recalibrado dentro da zona segura r=390px.</p>
+              <p style="font-size:13px;color:var(--graphite);margin-top:4px;">Selo circular completo na zona segura r=390px (ideal também para Destaques).</p>
             </div>
             <a class="btn" href="../assets/instagram/avatar-03-carimbo-editorial-1080x1080.png" download>Baixar PNG (1080×1080)</a>
           </article>
@@ -573,28 +617,28 @@
           <div class="sizes-row">
             <div class="size-box">
               <div class="ring-wrap has-story js-ring">
-                <span class="ring-inner" style="width:110px;height:110px;"><img class="js-active-av" src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="110px" /></span>
+                <span class="ring-inner" style="width:110px;height:110px;"><img class="js-active-av" src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="110px" /></span>
               </div>
               <div class="size-meta"><strong>110 × 110 px</strong><br/>Topo do Perfil</div>
             </div>
 
             <div class="size-box">
               <div class="ring-wrap has-story js-ring">
-                <span class="ring-inner" style="width:64px;height:64px;"><img class="js-active-av" src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="64px" /></span>
+                <span class="ring-inner" style="width:64px;height:64px;"><img class="js-active-av" src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="64px" /></span>
               </div>
               <div class="size-meta"><strong>64 × 64 px</strong><br/>Barra de Stories</div>
             </div>
 
             <div class="size-box">
               <div class="ring-wrap has-story js-ring">
-                <span class="ring-inner" style="width:42px;height:42px;"><img class="js-active-av" src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="42px" /></span>
+                <span class="ring-inner" style="width:42px;height:42px;"><img class="js-active-av" src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="42px" /></span>
               </div>
               <div class="size-meta"><strong>42 × 42 px</strong><br/>Feed &amp; Reels</div>
             </div>
 
             <div class="size-box">
               <div class="ring-wrap has-story js-ring">
-                <span class="ring-inner" style="width:32px;height:32px;"><img class="js-active-av" src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="32px" /></span>
+                <span class="ring-inner" style="width:32px;height:32px;"><img class="js-active-av" src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="32px" /></span>
               </div>
               <div class="size-meta"><strong>32 × 32 px</strong><br/>Comentários</div>
             </div>
@@ -629,7 +673,7 @@
             <div class="ig-header-row">
               <div class="ring-wrap has-story js-ring">
                 <span class="ring-inner" style="width:76px;height:76px;">
-                  <img class="js-active-av" src="../assets/instagram/avatar-01-carvao-1080x1080.png" alt="Perfil" />
+                  <img class="js-active-av" src="../assets/instagram/avatar-02-papel-1080x1080.png" alt="Perfil" />
                 </span>
               </div>
               <div class="ig-stats">

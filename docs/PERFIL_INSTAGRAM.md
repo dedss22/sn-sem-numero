@@ -66,9 +66,9 @@ PORTE: LIVRE · por André Carvalho
 
 Todas as 3 foram renderizadas em **`1080×1080` sRGB**, sem microtextos ilegíveis e centralizadas opticamente dentro da zona segura do círculo + anel dos Stories:
 
-1. **`avatar-01-carvao-1080x1080.png`** *(Recomendada para começar)* — Fundo Carvão `#141312` + anel tracejado Terracota + monograma `S/N` grande em `#F2EDE4`. Máxima leitura até em `32px` nos comentários.
-2. **`avatar-02-papel-1080x1080.png`** — Fundo Papel Algodão `#F2EDE4` + tinta Carvão `#141312`. **Destaque absurdo no Dark Mode do Instagram** (onde a maioria das pessoas navega).
-3. **`avatar-03-carimbo-editorial-1080x1080.png`** — Carimbo circular `ENDEREÇO / S/N / SEM CEP` recalibrado na zona segura (`r ≤ 390px`).
+1. **`avatar-02-papel-1080x1080.png`** *(Recomendada nº 1)* — Fundo Papel Algodão `#F2EDE4` + tinta Carvão `#141312` + barra Terracota. **Salta na tela no Dark Mode do Instagram, nos Reels e em `32px` nos comentários.**
+2. **`avatar-01-carvao-1080x1080.png`** *(Alternativa Cinema Dark)* — Fundo Carvão `#141312` + anel tracejado Terracota + monograma `S/N` grande em `#F2EDE4`. Ótima se preferir clima escuro fechado no topo do perfil.
+3. **`avatar-03-carimbo-editorial-1080x1080.png`** *(Melhor para Destaques / Selos)* — Carimbo circular `ENDEREÇO / S/N / SEM CEP` recalibrado na zona segura (`r ≤ 390px`); como foto principal, `ENDEREÇO` e `SEM CEP` ficam pequenos demais em `32px`.
 
 > **Dica:** Para testar como cada uma fica no recorte redondo em `32px`, `42px`, `64px` e `110px` (no Dark Mode e Light Mode), abra `brandboard/perfil-instagram.html`.
 
