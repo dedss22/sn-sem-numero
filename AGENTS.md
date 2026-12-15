@@ -53,6 +53,10 @@
 | [`assets/brand/`](assets/brand/) | 13 SVGs vetorizados (`monograma-sn-*`, `lockup-*`, `selo-postal-*`, `carimbo-*`, `etiqueta-serrilhada`, `marca-dagua-video`, `avatar-instagram`) |
 | [`assets/motion/`](assets/motion/) | Vinhetas renderizadas em `1080×1920` (`.mp4` Carvão/Papel, `.webm` alpha, demo e `overlays/*.png`) |
 | [`scripts/render_vinheta.py`](scripts/render_vinheta.py) | Script reprodutível para regerar vinhetas e overlays com `--ed "ED. XX"` |
+| [`assets/instagram/`](assets/instagram/) | 3 avatares PNG `1080×1080` calibrados para o recorte circular + 4 capas de Destaques `1080×1920` |
+| [`docs/PERFIL_INSTAGRAM.md`](docs/PERFIL_INSTAGRAM.md) | Username, Nome, Categoria, Bio oficial (Fusão Bio 1+3) e ordem de postagem |
+| [`scripts/render_instagram_kit.py`](scripts/render_instagram_kit.py) | Script reprodutível para regerar os PNGs de perfil e destaques |
+| [`brandboard/perfil-instagram.html`](brandboard/perfil-instagram.html) | Simulador de corte circular (32px–110px, Dark/Light) + botões de copiar Bio e baixar PNGs |
 | [`index.html`](index.html) | Hub central da marca (entrypoint do GitHub Pages) |
 | [`brandboard/identidade-oficial-07.html`](brandboard/identidade-oficial-07.html) | Prancha completa interativa da identidade visual |
 | [`brandboard/logomarcas-e-aplicacoes.html`](brandboard/logomarcas-e-aplicacoes.html) | Vitrine das 13 logomarcas vetorizadas + formas de aplicação + download/cópia SVG |
