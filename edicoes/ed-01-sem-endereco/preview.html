@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ED. 01 da S/N (Sem Número): Carrossel Arte (Objetos sem endereço) e Carrossel Editorial (Por que toda ideia boa recusa prateleira) prontos para Instagram em 1080x1350." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="S/N (Sem Número) — ED. 01: Carrosséis Arte &amp; Editorial" />
+  <meta property="og:description" content="13 slides prontos em 1080x1350 PNG combinando interface digital S/N com pinturas e desenhos editoriais." />
+  <meta property="og:url" content="https://dedss22.github.io/sn-sem-numero/edicoes/ed-01-sem-endereco/preview.html" />
+  <meta property="og:image" content="https://dedss22.github.io/sn-sem-numero/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#141312" />
+  <title>S/N (Sem Número) — ED. 01: Carrosséis Arte &amp; Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F2EDE4;
+      --charcoal: #141312;
+      --graphite: #2A2826;
+      --taupe: #A89F91;
+      --terracotta: #C84B28;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+
+    body {
+      background: var(--paper);
+      color: var(--charcoal);
+      font-family: var(--font-display);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap { max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 32px; }
+    main, section { width: 100%; max-width: 100%; overflow-x: hidden; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 237, 228, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      height: auto;
+      min-height: 64px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+      font-weight: 400;
+    }
+
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--graphite);
+      padding: 6px 10px;
+      border: 1px solid transparent;
+    }
+    .nav a:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+    section { padding: 68px 0; border-bottom: 1px solid var(--taupe); }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+    h1 { font-size: clamp(36px, 4.8vw, 62px); }
+    h2 { font-size: clamp(28px, 3.4vw, 44px); }
+
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+      font-size: 1.08em;
+    }
+
+    .lead { max-width: 68ch; color: var(--graphite); font-size: 16px; margin-top: 12px; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--taupe);
+    }
+
+    .btn {
+      appearance: none;
+      text-decoration: none;
+      text-align: center;
+      background: var(--charcoal);
+      color: var(--paper);
+      border: 1px solid var(--charcoal);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+
+    .slides-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .slide-card {
+      border: 1px solid var(--taupe);
+      background: #ECE6DA;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--graphite);
+    }
+
+    .slide-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--taupe);
+    }
+
+    .caption-box {
+      margin-top: 28px;
+      border: 1px solid var(--charcoal);
+      background: #ECE6DA;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .caption-text {
+      background: var(--paper);
+      border: 1px solid var(--taupe);
+      padding: 16px;
+      font-size: 14px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .artes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .arte-card {
+      border: 1px solid var(--taupe);
+      background: #ECE6DA;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .arte-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--charcoal);
+      color: var(--paper);
+      border: 1px solid var(--terracotta);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 10000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { padding: 36px 0 54px; background: var(--charcoal); color: var(--paper); }
+
+    @media (max-width: 1024px) {
+      .slides-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .artes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; gap: 6px 16px; }
+      .topbar .nav {
+        width: 100%; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .topbar .nav::-webkit-scrollbar { display: none; }
+      .topbar .nav a { white-space: nowrap; flex: 0 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .slides-strip, .artes-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    :focus-visible { outline: 2px solid #C84B28; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="toast" class="toast">Copiado!</div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../../index.html" class="brand-link">
+        <span>S/N — SEM NÚMERO</span>
+        <span class="brand-sub">// ED. 01 · CARROSSÉIS PRONTOS</span>
+      </a>
+      <nav class="nav">
+        <a href="#carrossel-arte">01. Carrossel Arte (6)</a>
+        <a href="#carrossel-editorial">02. Carrossel Editorial (7)</a>
+        <a href="#obras">03. Obras Originais (7)</a>
+        <a href="../../index.html">Central →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="sec-kicker">EDIÇÃO 01 • @SEMNUMERO.ED · 1080×1350 PNG</div>
+        <h1>Interface digital <span class="serif-accent">S/N</span> encontrando pintura e nanquim.</h1>
+        <p class="lead">
+          Os dois carrosséis abaixo já estão exportados em <strong>1080×1350 PNG</strong> e prontos para publicar no Instagram fechando a primeira trinca do grid ao lado do seu Reel cyberpunk.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01. CARROSSEL ARTE -->
+    <section id="carrossel-arte">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 // CARROSSEL ARTE (COLUNA DO MEIO · 6 SLIDES)</div>
+            <h2>Objetos sem <span class="serif-accent">endereço</span>.</h2>
+          </div>
+          <a class="btn" href="02-carrossel-ilustrativo.md">Ver Roteiro (.MD)</a>
+        </div>
+
+        <div class="slides-strip">
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 01 · CAPA</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/01.png" alt="Arte Slide 01" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/01.png" download="ed01-arte-01.png">Baixar 01.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 02 · CHAVE ÓRFÃ</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/02.png" alt="Arte Slide 02" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/02.png" download="ed01-arte-02.png">Baixar 02.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 03 · 17H40</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/03.png" alt="Arte Slide 03" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/03.png" download="ed01-arte-03.png">Baixar 03.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 04 · RASCUNHO</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/04.png" alt="Arte Slide 04" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/04.png" download="ed01-arte-04.png">Baixar 04.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 05 · CORREDOR 3H</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/05.png" alt="Arte Slide 05" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/05.png" download="ed01-arte-05.png">Baixar 05.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 06 · ÍNDICE</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-arte/06.png" alt="Arte Slide 06" loading="lazy" />
+            <a class="btn" href="exports/carrossel-arte/06.png" download="ed01-arte-06.png">Baixar 06.png</a>
+          </div>
+        </div>
+
+        <div class="caption-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <strong style="font-family:var(--font-mono);font-size:12px;color:var(--terracotta);">LEGENDA PRONTA — CARROSSEL ARTE</strong>
+            <button class="btn js-copy" data-target="capArte" type="button">Copiar Legenda</button>
+          </div>
+          <div id="capArte" class="caption-text">Todo mundo tem uma gaveta cheia de coisas sem endereço fixo: a chave que não abre mais nenhuma porta, o rascunho que quase foi enviado, o instante das 17h40 em que você só queria sentar sem olhar o celular.
+
+A ED. 01 // PRANCHA inaugura o catálogo ilustrado da S/N misturando pintura tátil, carvão e interface editorial.
+
+Qual objeto sem função ainda sobrevive na sua gaveta? Conta nos comentários.
+
+—
+ED. 01 · @semnumero.ed
+#arteeditorial #direcaodearte #ilustracao #pintura #semnumero</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CARROSSEL EDITORIAL -->
+    <section id="carrossel-editorial">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 // CARROSSEL EDITORIAL (COLUNA DA DIREITA · 7 SLIDES)</div>
+            <h2>Por que toda ideia boa recusa <span class="serif-accent">prateleira.</span></h2>
+          </div>
+          <a class="btn" href="03-carrossel-artigo.md">Ver Ensaio (.MD)</a>
+        </div>
+
+        <div class="slides-strip">
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 01 · CAPA</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/01.png" alt="Editorial Slide 01" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/01.png" download="ed01-editorial-01.png">Baixar 01.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 02 · TESE</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/02.png" alt="Editorial Slide 02" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/02.png" download="ed01-editorial-02.png">Baixar 02.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 03 · DESVIO</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/03.png" alt="Editorial Slide 03" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/03.png" download="ed01-editorial-03.png">Baixar 03.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 04 · QUEBRA DARK</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/04.png" alt="Editorial Slide 04" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/04.png" download="ed01-editorial-04.png">Baixar 04.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 05 · UNIDADE</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/05.png" alt="Editorial Slide 05" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/05.png" download="ed01-editorial-05.png">Baixar 05.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 06 · PACTO</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/06.png" alt="Editorial Slide 06" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/06.png" download="ed01-editorial-06.png">Baixar 06.png</a>
+          </div>
+          <div class="slide-card">
+            <div class="slide-meta"><span>SLIDE 07 · DEBATE</span><span>1080×1350</span></div>
+            <img src="exports/carrossel-editorial/07.png" alt="Editorial Slide 07" loading="lazy" />
+            <a class="btn" href="exports/carrossel-editorial/07.png" download="ed01-editorial-07.png">Baixar 07.png</a>
+          </div>
+        </div>
+
+        <div class="caption-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <strong style="font-family:var(--font-mono);font-size:12px;color:var(--terracotta);">LEGENDA PRONTA — CARROSSEL EDITORIAL</strong>
+            <button class="btn js-copy" data-target="capEditorial" type="button">Copiar Legenda</button>
+          </div>
+          <div id="capEditorial" class="caption-text">A internet inteira tenta transformar curiosidade em fórmula — pede nicho, rotina e rótulo antes mesmo de uma ideia aprender a andar.
+
+Mas as coisas que realmente marcam a gente quase sempre nascem no desvio: entre um futuro tecnológico imaginado e uma chave velha sem fechadura. Quando o olhar e a paleta são firmes, o assunto pode ir para qualquer lugar.
+
+A ED. 01 // ENSAIO abre oficialmente a coluna editorial da S/N (Sem Número).
+
+Qual tema fora da caixinha você gostaria de ver por aqui nas próximas edições?
+
+—
+ED. 01 · @semnumero.ed
+#ensaioeditorial #direcaodearte #designgrafico #culturavisual #semnumero</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OBRAS ORIGINAIS -->
+    <section id="obras">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 // ACERVO DA EDIÇÃO (artes/)</div>
+            <h2>Pinturas &amp; desenhos originais <span class="serif-accent">sem texto</span>.</h2>
+          </div>
+        </div>
+
+        <div class="artes-grid">
+          <div class="arte-card"><img src="artes/arte-01-mesa-capa.png" alt="Mesa Capa" loading="lazy" /><a class="btn" href="artes/arte-01-mesa-capa.png" download>arte-01-mesa-capa.png</a></div>
+          <div class="arte-card"><img src="artes/arte-02-chave-orfa.png" alt="Chave" loading="lazy" /><a class="btn" href="artes/arte-02-chave-orfa.png" download>arte-02-chave-orfa.png</a></div>
+          <div class="arte-card"><img src="artes/arte-03-banco-17h40.png" alt="Banco 17h40" loading="lazy" /><a class="btn" href="artes/arte-03-banco-17h40.png" download>arte-03-banco-17h40.png</a></div>
+          <div class="arte-card"><img src="artes/arte-04-rascunho-nanquim.png" alt="Rascunho" loading="lazy" /><a class="btn" href="artes/arte-04-rascunho-nanquim.png" download>arte-04-rascunho-nanquim.png</a></div>
+          <div class="arte-card"><img src="artes/arte-05-corredor-3h.png" alt="Corredor 3h" loading="lazy" /><a class="btn" href="artes/arte-05-corredor-3h.png" download>arte-05-corredor-3h.png</a></div>
+          <div class="arte-card"><img src="artes/editorial-01-porta-campo.png" alt="Porta Campo" loading="lazy" /><a class="btn" href="artes/editorial-01-porta-campo.png" download>editorial-01-porta-campo.png</a></div>
+          <div class="arte-card"><img src="artes/editorial-02-gaveta-arquivo.png" alt="Gaveta" loading="lazy" /><a class="btn" href="artes/editorial-02-gaveta-arquivo.png" download>editorial-02-gaveta-arquivo.png</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:11px;">
+      <span>S/N (SEM NÚMERO) • @SEMNUMERO.ED</span>
+      <span>ED. 01 · 13 SLIDES 1080×1350 PNG</span>
+    </div>
+  </footer>
+
+  <script>
+    const toast = document.getElementById('toast');
+    document.querySelectorAll('.js-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.target);
+        await navigator.clipboard.writeText(el.textContent);
+        toast.textContent = 'Legenda copiada!';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
